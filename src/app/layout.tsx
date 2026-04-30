@@ -9,7 +9,6 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   weight: ["400", "500", "600", "700", "800"],
 });
-
 export const metadata: Metadata = {
   title: "Orynez | Built to last. Engineered to scale.",
   description: "Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.",
