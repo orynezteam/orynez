@@ -80,8 +80,8 @@
 .eyebrow-pill {
   display: inline-block;
   padding: 6px 16px;
-  background-color: #FEF2F2;
-  color: #DC2626;
+  background-color: #F5F3FF;
+  color: #7C3AED;
   border-radius: 100px;
   font-size: 12px;
   font-weight: 600;
@@ -92,7 +92,7 @@
 
 .hero h1 {
   margin-bottom: 24px;
-  color: #1C1917;
+  color: #1E1B4B;
 }
 
 .hero-subtext {
@@ -165,7 +165,7 @@
 }
 
 .service-card:hover .service-icon-box {
-  background-color: #EDE9FE;
+  background-color: #F5F3FF;
 }
 
 .service-card h3 {
@@ -220,10 +220,10 @@
 }
 
 .industry-pill:hover {
-  border-color: #DC2626;
-  background-color: rgba(220, 38, 38, 0.1);
+  border-color: #7C3AED;
+  background-color: rgba(124, 58, 237, 0.1);
   color: #FFFFFF;
-  text-shadow: 0 0 8px rgba(220, 38, 38, 0.5);
+  text-shadow: 0 0 8px rgba(124, 58, 237, 0.5);
   transform: translateY(-2px);
 }
 
@@ -406,7 +406,7 @@
 }
 
 .stars {
-  color: #DC2626;
+  color: #7C3AED;
   font-size: 14px;
   margin-bottom: 20px;
   letter-spacing: 2px;
@@ -432,18 +432,18 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #FEF2F2;
+  background-color: #F5F3FF;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #DC2626;
+  color: #7C3AED;
   font-weight: 700;
 }
 
 .client-meta .name {
   font-size: 14px;
   font-weight: 600;
-  color: #1C1917;
+  color: #1E1B4B;
 }
 
 .client-meta .role {

@@ -1,12 +1,12 @@
 :root {
-  /* Brand Colors - Orynez Option 4 */
+  /* Brand Colors - Orynez Purple & Navy */
   --color-white: #FFFFFF;
-  --color-primary: #DC2626;
-  --color-primary-hover: #B91C1C;
-  --color-primary-dark: #991B1B;
-  --color-dark: #1C1917;
-  --color-surface: #FEF2F2;
-  --color-accent: #FECACA;
+  --color-primary: #7C3AED;
+  --color-primary-hover: #6D28D9;
+  --color-primary-dark: #5B21B6;
+  --color-dark: #1E1B4B;
+  --color-surface: #F5F3FF;
+  --color-accent: #DDD6FE;
 
   /* Legacy mapping for stability */
   --primary: var(--color-primary);
@@ -19,10 +19,10 @@
   --text-main: var(--color-dark);
   --text-body: #374151;
   --text-muted: #6B7280;
-  --border-color: var(--color-accent);
-  --border-light: #F3F4F6;
+  --border-color: #E5E7EB;
+  --border-light: #E5E7EB;
   --bg-white: #FFFFFF;
-  --bg-offwhite: #F9FAFB;
+  --bg-offwhite: #FAFAFA;
 
   /* Layout */
   --max-width: 1180px;
@@ -193,14 +193,14 @@ p {
 }
 
 .btn-primary {
-  background-color: #020617; /* Deep Obsidian */
+  background-color: var(--primary);
   color: #FFFFFF;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(124, 58, 237, 0.3); /* Purple Glow */
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.2), 0 0 15px rgba(124, 58, 237, 0.1);
 }
 
 .btn-primary:hover {
-  background-color: #000000;
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3), 0 0 25px rgba(124, 58, 237, 0.5); /* Stronger Glow */
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.3), 0 0 25px rgba(124, 58, 237, 0.2);
   transform: translateY(-2px);
 }
 

@@ -12,7 +12,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background-color: #FECACA; /* Connecting line */
+  background-color: #DDD6FE; /* Connecting line */
   z-index: 0;
 }
 
@@ -30,8 +30,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background-color: #DC2626; /* Step circle background */
-  border: 1px solid #DC2626;
+  background-color: #7C3AED; /* Step circle background */
+  border: 1px solid #7C3AED;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,13 +43,13 @@
 }
 
 .process-step:hover .process-circle {
-  background-color: #B91C1C;
-  border-color: #B91C1C;
+  background-color: #6D28D9;
+  border-color: #6D28D9;
   transform: translateY(-4px);
 }
 
 .process-content h4 {
-  color: #1C1917; /* Step title */
+  color: #1E1B4B; /* Step title */
   font-weight: 600;
   font-size: 14px;
   text-transform: uppercase;
@@ -65,18 +65,18 @@
 
 .tech-badge {
   padding: 12px 24px;
-  background-color: #FEF2F2; /* Badge background */
-  border: 1px solid #FECACA; /* Badge border */
+  background-color: #F5F3FF; /* Badge background */
+  border: 1px solid #DDD6FE; /* Badge border */
   border-radius: 8px;
   font-weight: 600;
-  color: #1C1917; /* Badge text */
+  color: #1E1B4B; /* Badge text */
   font-size: 14px;
   transition: all 0.2s ease;
 }
 
 .tech-badge:hover {
-  border-color: #DC2626;
-  color: #DC2626;
+  border-color: #7C3AED;
+  color: #7C3AED;
   transform: translateY(-1px);
 }
 

@@ -1,5 +1,5 @@
 .footer-cta {
-  background-color: #DC2626; /* Footer CTA banner background */
+  background-color: #7C3AED; /* Footer CTA banner background */
   text-align: center;
   padding: 120px 24px;
   position: relative;
@@ -35,17 +35,17 @@
 }
 
 .btn-white {
-  background-color: #FFFFFF;
-  color: #DC2626; /* Button text red */
+  background-color: #1E1B4B;
+  color: #FFFFFF; /* Button text navy */
 }
 
 .btn-white:hover {
-  background-color: #FEF2F2;
+  background-color: #2D2A5B;
   transform: translateY(-2px);
 }
 
 .footer {
-  background-color: #1C1917; /* Footer background */
+  background-color: #1E1B4B; /* Footer background */
   color: #FFFFFF;
   padding: 80px 0 40px;
 }
@@ -66,74 +66,91 @@
 }
 
 .footer-description {
-  margin-top: 20px;
-  font-size: 14px;
+  margin-top: 16px;
+  font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.5); /* Brand description */
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 280px;
 }
 
 .social-links {
   display: flex;
-  gap: 12px;
+  gap: 16px;
 }
 
 .social-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .social-circle:hover {
-  border-color: #FFFFFF;
-  background-color: #DC2626;
-  transform: translateY(-2px);
+  background-color: #7C3AED;
+  border-color: #7C3AED;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
 }
 
 .footer-links-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
+  gap: 60px;
   margin-bottom: 80px;
 }
 
 .link-column h4 {
   color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 28px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.1em;
+  opacity: 0.9;
 }
 
 .link-column a {
   display: block;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.85); /* Much brighter */
-  margin-bottom: 12px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 14px;
   transition: all 0.2s ease;
+  width: fit-content;
 }
 
 .link-column a:hover {
   color: #FFFFFF;
+  transform: translateX(4px);
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 40px;
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.4); /* Copyright text */
+  align-items: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.footer-bottom p {
-  color: rgba(255, 255, 255, 0.9); /* Ensures p tags are visible */
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: #FFFFFF;
 }
 
 @media (max-width: 992px) {

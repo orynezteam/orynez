@@ -32,17 +32,18 @@ export default function Navbar() {
         <div className="nav-container container">
           <Link href="/" className="logo-link">
             <div className="logo">
-              <img
-                src="/logo-header.png"
-                alt="Orynez logo"
-                className="logomark"
-                style={{
-                  width: '52px',
-                  height: '50px',
-                  filter: 'sepia(1) saturate(5) hue-rotate(-50deg) brightness(0.8) contrast(1.2)' /* Orynez Red #DC2626 */
-                }}
-              />
-              <span className="wordmark" style={{ marginLeft: '-15px' }}>Orynez</span>
+             
+                <img
+                  src="/logo-header.png"
+                  alt="Orynez logo"
+                  className="logomark"
+                  style={{
+                    width: '55px',
+                    height: '45px',
+                    // filter: 'invert(58%) sepia(83%) saturate(3000%) hue-rotate(230deg) brightness(100%) contrast(100%)' /* #7C3AED */
+                  }}
+                />
+              <span className="wordmark" style={{ marginLeft: '-7px' }}>Orynez</span>
             </div>
           </Link>
 

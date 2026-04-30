@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Orynez | Built to last. Engineered to scale.",
   description: "Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.",
   icons: {
-    icon: "/logo-icon-red.png",
+    icon: "/logo-icon.png",
   }
 };
 

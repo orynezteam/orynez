@@ -26,28 +26,32 @@ export default function ProductsPage() {
 
   const products = [
     {
-      slug: "orynflow",
-      name: "OrynFlow",
-      tag: "Productivity",
-      headline: "Project automation for modern teams.",
-      description: "OrynFlow streamlines task management, automates workflows, and gives teams real-time visibility across projects.",
-      features: ["Automated task assignment", "Real-time project dashboards", "Custom workflow templates"]
+      slug: "unifloq",
+      name: "Unifloq",
+      tag: "All-in-One Platform",
+      headline: "Consolidate your business operations.",
+      description: "An internal company application that consolidates all core business operations into a single, unified platform.",
+      features: [
+        "Employee Management - HR records, onboarding, attendance, leave",
+        "Payslip Management - Salary processing, payslips, tax, reports",
+        "Project Management - Tasks, timelines, boards, deadlines",
+        "Team Chat - Channels, DMs, file sharing (Slack-like experience)"
+      ],
+      image: "/proj-01.png"
     },
     {
-      slug: "orynbase",
-      name: "OrynBase",
-      tag: "Data Hub",
-      headline: "Your unified data layer.",
-      description: "A platform that centralizes data from multiple sources and powers data-driven decisions instantly.",
-      features: ["Real-time data synchronization", "Custom BI dashboards", "Automated report generation"]
-    },
-    {
-      slug: "oryndesk",
-      name: "OrynDesk",
-      tag: "Support",
-      headline: "Support software built for scale.",
-      description: "Ticket management, live chat, and AI-assisted resolution for support teams that need to move fast.",
-      features: ["Omnichannel ticket management", "AI-assisted drafting", "Intelligent ticket routing"]
+      slug: "trivon",
+      name: "Trivon",
+      tag: "Smart PG Management",
+      headline: "Digital management for modern living.",
+      description: "Digital management platform designed exclusively for the Indian PG accommodation market.",
+      features: [
+        "Smart Food Management",
+        "Financials & Automated Billing",
+        "Operations & Maintenance",
+        "Resident Experience & Community"
+      ],
+      image: "/proj-02.png"
     }
   ];
 
@@ -87,14 +91,22 @@ export default function ProductsPage() {
                     ))}
                   </ul>
 
-                  <Link href={`/products/${product.slug}`} className="btn btn-primary" style={{ marginTop: "32px" }}>
-                    See {product.name} &rarr;
+                  <Link href="/contact" className="btn btn-primary" style={{ marginTop: "32px" }}>
+                    Learn More &rarr;
                   </Link>
                 </div>
                 <div className="product-list-image">
-                  <div className="artwork-placeholder">
-                    <span style={{ fontSize: '32px', opacity: 0.1 }}>{product.name}</span>
-                  </div>
+                  {product.image ? (
+                    <img 
+                      src={product.image} 
+                      alt={product.name} 
+                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    />
+                  ) : (
+                    <div className="artwork-placeholder">
+                      <span style={{ fontSize: '32px', opacity: 0.1 }}>{product.name}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

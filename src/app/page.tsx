@@ -106,10 +106,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-dark industries-section" style={{ backgroundColor: '#1C1917' }}>
+      <section className="section section-dark industries-section" style={{ backgroundColor: '#1E1B4B' }}>
         <div className="container">
           <div className="text-center">
-            <span className="eyebrow fade-up" style={{ color: '#FECACA' }}>Industries We Serve</span>
+            <span className="eyebrow fade-up" style={{ color: '#DDD6FE' }}>Industries We Serve</span>
             <h2 className="fade-up" style={{ color: '#FFFFFF' }}>One platform. Every industry.</h2>
           </div>
 
@@ -138,8 +138,8 @@ export default function Home() {
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  <Link href={`/products/${product.name.toLowerCase()}`} className="btn btn-secondary">
-                    View product &rarr;
+                  <Link href="/contact" className="btn btn-secondary">
+                    Learn More &rarr;
                   </Link>
                 </div>
                 <div className="product-visual">
@@ -192,7 +192,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section-offwhite testimonials-section">
+      {/* <section className="section section-offwhite testimonials-section">
         <div className="container">
           <span className="eyebrow fade-up" style={{ textAlign: 'center' }}>What Clients Say</span>
           <h2 className="fade-up" style={{ textAlign: 'center' }}>Trusted by innovators globally.</h2>
@@ -217,7 +217,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
     </>
   );
 }

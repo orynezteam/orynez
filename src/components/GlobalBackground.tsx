@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import  { useEffect, useRef, useState } from 'react';
 
 export default function GlobalBackground() {
   const vantaRef = useRef<HTMLDivElement>(null);
@@ -16,10 +16,10 @@ export default function GlobalBackground() {
           gyroControls: false,
           minHeight: 200.00,
           minWidth: 200.00,
-          highlightColor: 0xFECACA,
-          midtoneColor: 0xDC2626,
-          lowlightColor: 0x1C1917,
-          baseColor: 0xFEF2F2,
+          highlightColor: 0xDDD6FE,
+          midtoneColor: 0x7C3AED,
+          lowlightColor: 0x1E1B4B,
+          baseColor: 0xF5F3FF,
           backgroundColor: 0xFFFFFF,
           blurFactor: 0.8, /* More blurred for background */
           speed: 0.8,      /* Slower/Calmer */
