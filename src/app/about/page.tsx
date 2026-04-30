@@ -90,7 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      {/* <section className="section">
         <div className="container">
           <span className="eyebrow fade-up" style={{ textAlign: 'center' }}>Team</span>
           <h2 className="fade-up" style={{ textAlign: 'center' }}>The people behind Orynez</h2>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="section section-offwhite">
         <div className="container">
