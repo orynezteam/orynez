@@ -1,226 +1,532 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import HeroBackground from '../../components/HeroBackground';
+import '../Home.css';
 import '../pages.css';
+import '../services/Services.css';
+
+interface IndustrySector {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+  useCases: string[];
+  icon: React.ReactNode;
+}
+
+interface SectorCard {
+  name: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
 
 export default function IndustriesPage() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   useEffect(() => {
-    observerRef.current = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    }, { threshold: 0.1 });
-
-    const elements = document.querySelectorAll(".fade-up");
-    elements.forEach((el) => observerRef.current?.observe(el));
-
-    return () => observerRef.current?.disconnect();
+    document.title = 'Orynez Industries | Software Solutions for Every Sector';
   }, []);
 
-  const featuredIndustries = [
-    { 
-      slug: "healthcare", 
-      name: "Healthcare", 
-      icon: "M22 12h-4l-3 9L9 3l-3 9H2", 
-      desc: "Revolutionizing patient care through secure, scalable digital infrastructure.",
-      cases: ["Patient Management Systems", "Telemedicine Platforms", "Health Data Analytics"] 
+  // Intersection Observer for Scroll Animations
+  useEffect(() => {
+    const observerCallback: IntersectionObserverCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('is-visible');
+          entry.target.classList.remove('visible');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px',
+    });
+
+    const selector =
+      '.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .fade-up';
+    const elements = document.querySelectorAll(selector);
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  const featuredSectors: IndustrySector[] = [
+    {
+      id: 'healthcare',
+      name: 'Healthcare & MedTech',
+      badge: 'HIPAA & Scalable',
+      description:
+        'Secure digital health infrastructure, patient management portals, and compliant data integrations built to streamline clinical workflows.',
+      useCases: [
+        'Patient Management Systems',
+        'Telemedicine Platforms',
+        'EHR & Clinical Data Sync',
+        'Health Data Analytics',
+      ],
+      icon: (
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      ),
     },
-    { 
-      slug: "finance", 
-      name: "Finance & Fintech", 
-      icon: "M12 1v22m5-18H7a3 3 0 000 6h10a3 3 0 010 6H7", 
-      desc: "Building the future of finance with robust security and real-time processing.",
-      cases: ["Secure Payment Gateways", "Investment Tracking Tools", "Fraud Detection Systems"] 
+    {
+      id: 'finance',
+      name: 'Finance & Fintech',
+      badge: 'Secure & Real-Time',
+      description:
+        'Resilient financial software, secure payment processing, and real-time transaction pipelines built with high-throughput security standards.',
+      useCases: [
+        'Secure Payment Gateways',
+        'Investment & Wealth Portals',
+        'Fraud Detection Pipelines',
+        'Core Banking API Integrations',
+      ],
+      icon: (
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      ),
     },
-    { 
-      slug: "logistics", 
-      name: "Logistics & Supply Chain", 
-      icon: "M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1", 
-      desc: "Optimizing global trade with intelligent tracking and automated workflows.",
-      cases: ["Real-time Fleet Tracking", "Warehouse Automation", "Last-mile Delivery Tech"] 
-    }
+    {
+      id: 'logistics',
+      name: 'Logistics & Supply Chain',
+      badge: 'Real-Time Tracking',
+      description:
+        'Intelligent fleet tracking, warehouse automation, and end-to-end supply chain platforms engineered to optimize global operations.',
+      useCases: [
+        'Real-Time Fleet & GPS Tracking',
+        'Automated Warehouse Ops',
+        'Last-Mile Delivery Tech',
+        'Inventory & Stock Sync',
+      ],
+      icon: (
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <rect x="1" y="3" width="15" height="13" />
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+          <circle cx="5.5" cy="18.5" r="2.5" />
+          <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+      ),
+    },
+    {
+      id: 'retail',
+      name: 'Retail & E-Commerce',
+      badge: 'Omnichannel Growth',
+      description:
+        'Modern headless e-commerce storefronts, inventory management systems, and personalized shopping experiences designed for high conversion.',
+      useCases: [
+        'Headless E-Commerce Engines',
+        'Multi-Storefront Inventory',
+        'Personalized Recommendation',
+        'POS & Checkout Integrations',
+      ],
+      icon: (
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+      ),
+    },
   ];
 
-  const otherSectors = [
-    { name: "Retail & E-commerce", icon: "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" },
-    { name: "Real Estate", icon: "M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10" },
-    { name: "Education & EdTech", icon: "M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" },
-    { name: "Manufacturing", icon: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" },
-    { name: "Aviation", icon: "M22 16.242a2.997 2.997 0 000-4.484L12 2.242 2 11.758a2.996 2.996 0 000 4.484L12 21.758l10-9.516z M12 18V6" },
-    { name: "Energy & Utilities", icon: "M13 2L3 14h9l-1 8 10-12h-9l1-8z" },
-    { name: "Legal Services", icon: "M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5" },
-    { name: "Smart Agriculture", icon: "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z" }
+  const additionalSectors: SectorCard[] = [
+    {
+      name: 'Real Estate & PropTech',
+      description: 'Property management dashboards, Virtual tours & CRM sync.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Education & EdTech',
+      description:
+        'Interactive learning portals, LMS platforms & student analytics.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Manufacturing & Industry 4.0',
+      description:
+        'IoT sensor monitoring, maintenance tracking & plant automation.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Energy & Utilities',
+      description:
+        'Smart grid data pipelines, usage dashboards & sustainability metrics.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Legal & Professional Services',
+      description:
+        'Secure document management, contract workflows & portal security.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Smart Agriculture & AgTech',
+      description:
+        'Crop health tracking, weather data sync & yield forecasting.',
+      icon: (
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#7C3AED"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      ),
+    },
+  ];
+
+  const whyOrynezCards = [
+    {
+      num: '01',
+      title: 'Domain-Specific Engineering',
+      text: "We don't build generic templates. We analyze your sector's regulations, workflows, and users to deliver targeted software.",
+    },
+    {
+      num: '02',
+      title: 'Enterprise Security & Compliance',
+      text: 'Built from the ground up with data encryption, access control (RBAC), and compliance readiness for sensitive industries.',
+    },
+    {
+      num: '03',
+      title: 'Built for High Throughput',
+      text: 'Architected with modern microservices to scale seamlessly with your transaction volume and user base.',
+    },
+  ];
+
+  const faqs: FAQItem[] = [
+    {
+      question: 'Do you build custom software for specialized industries?',
+      answer:
+        'Yes! We tailor our engineering process around the specific operational rules, compliance standards, and user personas of your industry.',
+    },
+    {
+      question: 'How do you ensure data security and compliance?',
+      answer:
+        'We adhere to rigorous security standards including end-to-end encryption, role-based permissions, OAuth2 authentication, and regular code audits.',
+    },
+    {
+      question: 'Can you integrate with our existing legacy systems?',
+      answer:
+        'Absolutely. We build custom API connectors and data middleware to seamlessly link your legacy databases with modern web portals.',
+    },
+    {
+      question: 'How do we get started with a domain-specific project?',
+      answer:
+        'Contact our team to schedule a discovery workshop. We will review your workflow requirements, technical specs, and project timeline.',
+    },
   ];
 
   return (
     <>
-      <section className="page-hero">
+      {/* Hero Header */}
+      <section className="services-page-header">
         <HeroBackground />
-        <div className="hero-overlay"></div>
-        <div className="container">
-          <div className="hero-content" style={{ textAlign: 'left', maxWidth: '1200px' }}>
-            <span className="eyebrow fade-up">Industries</span>
-            <h1 className="fade-up" style={{ transitionDelay: "100ms", fontSize: 'clamp(40px, 5vw, 72px)' }}>
-              Software engineered for <br/>
-              <span style={{ color: 'var(--primary)' }}>every domain.</span>
-            </h1>
-            <p className="page-hero-subtext fade-up" style={{ transitionDelay: "200ms", maxWidth: '600px' }}>
-              We combine deep domain expertise with cutting-edge engineering to solve complex challenges across specialized global sectors.
+        <div className="services-header-container container">
+          <div className="services-header-content reveal-up">
+            <span className="services-eyebrow-badge">DOMAINS & SECTORS</span>
+            <h1 className="services-main-title">Industries We Serve</h1>
+            <p className="services-main-desc">
+              We combine deep domain understanding with modern full-stack
+              engineering to build mission-critical software across specialized
+              global industries.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Featured Industries - Premium Section */}
-      <section className="section hero-next">
-        <div className="container">
-          <div className="text-center" style={{ marginBottom: '80px', textAlign: 'left' }}>
-            <span className="eyebrow fade-up">Strategic Sectors</span>
-            <h2 className="fade-up">Deep expertise in mission-critical industries.</h2>
+      {/* Overview Section */}
+      <section className="services-overview-section">
+        <div className="container hero-services-grid">
+          <div className="hero-right">
+            <span className="hero-category">DOMAIN EXCELLENCE</span>
+            <h2 className="hero-title">
+              Software engineered for{' '}
+              <span className="highlight-purple">every sector.</span>
+            </h2>
+            <p className="hero-description">
+              Every industry operates under distinct workflows, user
+              expectations, and regulatory requirements. At Orynez, we build
+              software solutions designed specifically around your sector's
+              operational logic.
+            </p>
+            <div className="hero-action-row">
+              <Link href="/contact?type=Custom Software" className="btn-primary">
+                Start a Project
+              </Link>
+            </div>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            {featuredIndustries.map((ind, idx) => (
-              <div key={ind.slug} className="fade-up" style={{ transitionDelay: `${idx * 100}ms` }}>
-                <div 
-                  className="industry-featured-card"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: idx % 2 === 0 ? '1.2fr 0.8fr' : '0.8fr 1.2fr',
-                    backgroundColor: '#FFFFFF',
-                    borderRadius: '32px',
-                    overflow: 'hidden',
-                    border: '1px solid var(--primary-border)',
-                    boxShadow: '0 20px 50px rgba(0,0,0,0.03)'
-                  }}
-                >
-                  <div 
-                    className="industry-card-content" 
-                    style={{ 
-                      padding: '80px', 
-                      order: idx % 2 === 0 ? 1 : 2,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'center'
-                    }}
-                  >
-                    <div 
-                      className="card-icon" 
-                      style={{ 
-                        width: '64px',
-                        height: '64px',
-                        backgroundColor: 'var(--primary-surface)', 
-                        color: 'var(--primary)', 
-                        marginBottom: '32px',
-                        borderRadius: '16px'
-                      }}
-                    >
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d={ind.icon}></path>
-                      </svg>
-                    </div>
-                    <h3 style={{ fontSize: '36px', marginBottom: '20px', fontWeight: 800 }}>{ind.name}</h3>
-                    <p style={{ fontSize: '18px', color: 'var(--text-muted)', marginBottom: '32px', lineHeight: 1.6 }}>
-                      {ind.desc}
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                      {ind.cases.map(usecase => (
-                        <span 
-                          key={usecase} 
-                          className="tag" 
-                          style={{ 
-                            backgroundColor: 'var(--primary-surface)', 
-                            color: 'var(--primary)',
-                            padding: '8px 16px',
-                            fontSize: '14px',
-                            fontWeight: 600
-                          }}
-                        >
-                          {usecase}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div 
-                    className="industry-card-visual" 
-                    style={{ 
-                      order: idx % 2 === 0 ? 2 : 1,
-                      background: 'linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 100%)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      position: 'relative',
-                      minHeight: '400px',
-                      borderLeft: idx % 2 === 0 ? '1px solid var(--primary-border)' : 'none',
-                      borderRight: idx % 2 === 0 ? 'none' : '1px solid var(--primary-border)'
-                    }}
-                  >
-                    <span style={{ fontSize: '120px', opacity: 0.04, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '-0.05em' }}>
-                      {ind.name.split(' ')[0]}
-                    </span>
-                    <div style={{ position: 'absolute', width: '60%', height: '2px', backgroundColor: 'var(--primary)', opacity: 0.1, bottom: '20%' }}></div>
-                    <div style={{ position: 'absolute', height: '60%', width: '2px', backgroundColor: 'var(--primary)', opacity: 0.1, right: '20%' }}></div>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="hero-services-right">
+            <div className="hero-img-box">
+              <img
+                src="/industries.png"
+                alt="Industries Digital Solutions Showcase"
+                className="services-hero-img"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Global expertise section - Standard Spacing */}
-      <section className="section section-offwhite">
+      {/* Featured Strategic Sectors */}
+      <section id="sectors" className="services-4grid-section section">
         <div className="container">
-          <div className="text-center" style={{ marginBottom: '80px', textAlign: 'center' }}>
-            <span className="eyebrow fade-up">Wide Domain Reach</span>
-            <h2 className="fade-up">Global expertise across diverse markets.</h2>
+          <div className="services-section-header reveal-up">
+            <span className="services-eyebrow">MISSION CRITICAL SECTORS</span>
+            <h2 className="services-section-title">
+              Strategic Industry Solutions
+            </h2>
+            <p className="services-section-desc">
+              Core sector software engineered for high reliability, performance,
+              and seamless user experiences.
+            </p>
           </div>
-          
-          <div className="grid-4">
-            {otherSectors.map((sector, idx) => (
-              <div 
-                key={sector.name} 
-                className="fade-up" 
-                style={{ 
-                  transitionDelay: `${(idx % 4) * 100}ms`, 
-                  padding: '40px', 
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '24px',
-                  border: '1px solid var(--primary-border)',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.02)',
-                  textAlign: 'center'
-                }}
-              >
-                <div style={{ color: 'var(--primary)', marginBottom: '20px', display: 'flex', justifyContent: 'center' }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={sector.icon}></path>
+
+          <div className="services-4grid reveal-up stagger-1">
+            {featuredSectors.map((sector) => (
+              <div key={sector.id} className="core-service-card">
+                <div>
+                  <div className="service-card-icon">{sector.icon}</div>
+                  <span className="service-card-num">{sector.badge}</span>
+                  <h3 className="service-card-title">{sector.name}</h3>
+                  <p className="service-card-desc">{sector.description}</p>
+                  <ul className="service-capabilities-list">
+                    {sector.useCases.map((usecase, uIdx) => (
+                      <li key={uIdx} className="service-capability-item">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>{usecase}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link href="/contact?type=Custom Software" className="service-card-link">
+                  <span>Build For {sector.name.split(' ')[0]}</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </div>
-                <h4 style={{ fontSize: '18px', fontWeight: 700, color: '#1E1B4B' }}>{sector.name}</h4>
+                </Link>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* <section className="section" style={{ textAlign: "center", padding: '120px 0' }}>
+      {/* Additional Sectors Grid */}
+      <section className="technology-section">
         <div className="container">
-          <span className="eyebrow fade-up">Partnership</span>
-          <h2 className="fade-up">Ready to modernize your industry?</h2>
-          <p className="fade-up" style={{ margin: "24px auto 48px", maxWidth: "600px", fontSize: '18px', color: 'var(--text-muted)' }}>
-            Our engineering team is ready to bring fresh perspectives to your traditional problems. Let's build the future together.
-          </p>
-          <Link href="/contact" className="btn btn-primary" style={{ padding: '18px 48px', fontSize: '18px' }}>
-            Start a Consultation &rarr;
-          </Link>
+          <div className="services-section-header reveal-up">
+            <span className="services-eyebrow">GLOBAL REACH</span>
+            <h2 className="services-section-title">Diverse Domain Coverage</h2>
+            <p className="services-section-desc">
+              Extensive engineering capabilities powering digital transformation
+              across diverse global markets.
+            </p>
+          </div>
+
+          <div className="build-cards-grid reveal-up stagger-1">
+            {additionalSectors.map((card) => (
+              <div key={card.name} className="build-card">
+                <div style={{ marginBottom: '14px' }}>{card.icon}</div>
+                <h3 className="build-card-type" style={{ fontSize: '18px' }}>
+                  {card.name}
+                </h3>
+                <p className="build-card-text">{card.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </section> */}
+      </section>
+
+      {/* Why Orynez for Industries */}
+      <section className="why-orynez-section">
+        <div className="container">
+          <div className="services-section-header reveal-up">
+            <span className="services-eyebrow">WHY ORYNEZ</span>
+            <h2 className="services-section-title">
+              Built for Real Industry Demand
+            </h2>
+          </div>
+
+          <div className="why-3grid reveal-up stagger-1">
+            {whyOrynezCards.map((card) => (
+              <div key={card.num} className="why-card">
+                <div className="why-card-num">{card.num}</div>
+                <h3 className="why-card-title">{card.title}</h3>
+                <p className="why-card-text">{card.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Accordion */}
+      <section className="faq-section-clean">
+        <div className="container">
+          <div className="services-section-header reveal-up">
+            <span className="services-eyebrow">FAQS</span>
+            <h2 className="services-section-title">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="faq-accordion-container reveal-up stagger-1">
+            {faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className={`faq-card ${openFaqIndex === idx ? 'open' : ''}`}>
+                <button
+                  className="faq-question-button"
+                  onClick={() =>
+                    setOpenFaqIndex(openFaqIndex === idx ? null : idx)
+                  }>
+                  <span>{faq.question}</span>
+                  <span className="faq-toggle-plus">
+                    {openFaqIndex === idx ? '−' : '+'}
+                  </span>
+                </button>
+                {openFaqIndex === idx && (
+                  <div className="faq-answer-body">
+                    <p>{faq.answer}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

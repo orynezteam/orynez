@@ -1,100 +1,434 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
 import './Footer.css';
 
 export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+
+    const GOOGLE_SHEET_URL =
+      'https://script.google.com/macros/s/AKfycbykJmM6qBKLJG5CeAgROh48pbLj_Gl2-UQZ8jp3NDB7Dn9KSnIl1KTwif7f2oKSWIF_/exec';
+
+    const newLead = {
+      id: Date.now().toString(),
+      name: 'Newsletter Subscriber',
+      email: email.trim(),
+      type: 'Newsletter Subscription',
+      detail: 'Stay Connected Footer Form',
+      message: 'Subscribed to Orynez insights on technology, product growth, and design innovation.',
+      date: new Date().toLocaleString(),
+    };
+
+    try {
+      await fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newLead),
+      });
+
+      // Also persist to local storage for Admin Portal display
+      try {
+        const existingLeads = JSON.parse(localStorage.getItem('orynez_leads') || '[]');
+        localStorage.setItem('orynez_leads', JSON.stringify([newLead, ...existingLeads]));
+      } catch (e) {
+        console.error('Local Storage Lead Save Error:', e);
+      }
+
+      setIsSubmitting(false);
+      setSubscribed(true);
+      setTimeout(() => {
+        setEmail('');
+        setSubscribed(false);
+      }, 5000);
+    } catch (err) {
+      console.error('Failed to submit subscription:', err);
+      // Still save locally so lead is not lost
+      try {
+        const existingLeads = JSON.parse(localStorage.getItem('orynez_leads') || '[]');
+        localStorage.setItem('orynez_leads', JSON.stringify([newLead, ...existingLeads]));
+      } catch (e) {}
+
+      setIsSubmitting(false);
+      setSubscribed(true);
+      setTimeout(() => {
+        setEmail('');
+        setSubscribed(false);
+      }, 5000);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <>
+    <div className="footer-container-wrapper">
+      {/* Background Grid & Glow FX */}
+      <div className="footer-bg-grid" />
+      <div className="footer-glow-top" />
+      <div className="footer-glow-bottom" />
+
+      {/* TOP CTA BANNER SECTION */}
       <section className="footer-cta">
-        <div className="cta-watermark">ORYNEZ</div>
+        <div className="cta-ambient-glow" />
+        <div className="cta-watermark reveal-scale">ORYNEZ</div>
+
         <div className="container cta-content">
-          <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.6)', textAlign: 'center' }}>Get Started</span>
-          <h2>Ready to build something extraordinary?</h2>
-          <div style={{ marginTop: '40px' }}>
-            <Link href="/contact" className="btn btn-white">
-              Contact us &rarr;
+          <div className="cta-badge-wrapper reveal-up stagger-1">
+            <span className="cta-badge">
+              LET'S BUILD SOMETHING EXTRAORDINARY
+            </span>
+          </div>
+
+          <h2 className="cta-title reveal-up stagger-2">
+            Have a bold idea?
+            <br />
+            <span className="gradient-text-purple">
+              Let's bring it to life.
+            </span>
+          </h2>
+
+          <p className="cta-subtitle reveal-up stagger-3">
+            From web applications and digital products to technology learning,
+            Orynez helps transform visions into high-impact digital experiences.
+          </p>
+
+          <div className="cta-button-group reveal-up stagger-4">
+            <Link href="/contact?type=Custom Software" className="btn-cta-primary">
+              <span>Start a Project</span>
+              <svg
+                className="btn-arrow-svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </Link>
+
+            <Link href="/services" className="btn-cta-secondary">
+              Explore Services
             </Link>
           </div>
         </div>
       </section>
 
-      <footer className="footer">
+      {/* MAIN DARK FOOTER SECTION */}
+      <footer className="footer-dark-modern">
         <div className="container">
-          <div className="footer-top">
-            <div className="footer-brand-info">
-              <Link href="/" className="logo">
-                <div style={{  display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <img 
-                    src="/logo-header.png" 
-                    alt="Orynez" 
-                    className="logomark" 
-                    style={{ 
-                      width: '55px', 
-                      height: '48px', 
-                      filter: 'invert(58%) sepia(83%) saturate(3000%) hue-rotate(230deg) brightness(100%) contrast(100%)' 
-                    }} 
-                  />
-                </div>
-                <span className="wordmark" style={{ marginLeft: '-7px', color: '#FFFFFF' }}>Orynez</span>
+          {/* Top Big Statement & CTA Row */}
+          <div className="footer-cta-main reveal-up stagger-1">
+            <div className="footer-headline-group">
+              <h2 className="footer-title-white">We build what moves</h2>
+              <h2 className="footer-title-gradient">businesses forward.</h2>
+            </div>
+
+            <Link href="/contact?type=Custom Software" className="footer-contact-pill">
+              <span>Let's Talk</span>
+              <div className="pill-arrow-circle">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+            </Link>
+          </div>
+
+          <div className="footer-divider-glow" />
+
+          {/* Main Grid Columns */}
+          <div className="footer-grid-layout reveal-up stagger-2">
+            {/* Column 1: Brand & Status */}
+            <div className="footer-col brand-col">
+              <Link href="/" className="footer-logo-link">
+                <img
+                  src="/logo-header.png"
+                  alt="Orynez Logo"
+                  className="footer-logomark"
+                />
+                <span className="footer-wordmark">Orynez</span>
               </Link>
-              <p className="footer-description">Engineering the future of digital industries with precision.</p>
+
+              <p className="footer-brand-desc">
+                Architecting modern web solutions, scalable digital products,
+                and high-impact technology experiences for forward-thinking
+                brands.
+              </p>
+
+              <div className="footer-status-indicator">
+                <span className="status-ping">
+                  <span className="ping-dot"></span>
+                  <span className="ping-wave"></span>
+                </span>
+                <span className="status-text">Available for new projects</span>
+              </div>
+
+              <div className="footer-contact-quick">
+                <a
+                  href="mailto:orynez.team@gmail.com"
+                  className="quick-contact-item">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>orynez.team@gmail.com</span>
+                </a>
+              </div>
             </div>
 
-            {/* <div className="social-links">
-              <a href="#" aria-label="LinkedIn" className="social-circle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
-              </a>
-              <a href="#" aria-label="GitHub" className="social-circle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
-              </a>
-              <a href="#" aria-label="Twitter" className="social-circle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" /></svg>
-              </a>
-            </div> */}
+            {/* Column 2: Navigation */}
+            <div className="footer-col links-col">
+              <h4 className="footer-col-heading">Navigation</h4>
+              <ul className="footer-links-list">
+                <li>
+                  <Link href="/">Home</Link>
+                </li>
+                <li>
+                  <Link href="/about">About Us</Link>
+                </li>
+                <li>
+                  <Link href="/services">Services</Link>
+                </li>
+                <li>
+                  <Link href="/industries">Industries</Link>
+                </li>
+                <li>
+                  <Link href="/contact?type=Custom Software">Contact Us</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Services */}
+            <div className="footer-col links-col">
+              <h4 className="footer-col-heading">Services</h4>
+              <ul className="footer-links-list">
+                <li>
+                  <Link href="/services/website-development">
+                    Website Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/web-applications">
+                    Web & Software Applications
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/digital-marketing">
+                    Digital Marketing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn">Orynez Learn</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Newsletter & Socials */}
+            <div className="footer-col newsletter-col">
+              <h4 className="footer-col-heading">Stay Connected</h4>
+              <p className="newsletter-desc">
+                Subscribe to receive insights on modern technology, product
+                growth, and design innovation.
+              </p>
+
+              <form onSubmit={handleSubscribe} className="newsletter-form">
+                <div className={`newsletter-input-wrapper ${subscribed ? 'success' : ''}`}>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    required
+                    disabled={isSubmitting || subscribed}
+                    className="newsletter-input"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting || subscribed}
+                    className={`newsletter-submit-btn ${subscribed ? 'subscribed' : ''}`}
+                    aria-label="Subscribe">
+                    {isSubmitting ? (
+                      <span className="newsletter-spinner"></span>
+                    ) : subscribed ? (
+                      <span className="subscribed-check">✓</span>
+                    ) : (
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    )}
+                  </button>
+                </div>
+                {subscribed && (
+                  <p className="newsletter-success-msg">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}><polyline points="20 6 9 17 4 12"/></svg>
+                    Thank you! You're subscribed to Orynez insights.
+                  </p>
+                )}
+              </form>
+
+              <div className="footer-social-wrapper">
+                <span className="social-label">Connect with us:</span>
+                <div className="footer-social-icons">
+                  {/* LinkedIn */}
+                  <a
+                    href="https://www.linkedin.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="social-icon-btn">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </a>
+
+                  {/* Twitter / X */}
+                  <a
+                    href="https://www.twitter.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Twitter"
+                    className="social-icon-btn">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+
+                  {/* Instagram */}
+                  <a
+                    href="https://www.instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="social-icon-btn">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round">
+                      <rect
+                        x="2"
+                        y="2"
+                        width="20"
+                        height="20"
+                        rx="5"
+                        ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </a>
+
+                  {/* GitHub */}
+                  <a
+                    href="https://github.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    className="social-icon-btn">
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="footer-links-grid">
-            <div className="link-column">
-              <h4>Services</h4>
-              <Link href="/services">Custom Software</Link>
-              <Link href="/services">Product Engineering</Link>
-              <Link href="/services">Cloud Strategy</Link>
-              <Link href="/services">IT Consulting</Link>
+          {/* Bottom Legal & Copyright Row */}
+          <div className="footer-bottom-row reveal-up stagger-3">
+            <div className="footer-bottom-left">
+              <p className="copyright-text">
+                © {new Date().getFullYear()} Orynez. All rights reserved.
+                Crafted with precision & passion.
+              </p>
             </div>
 
-            <div className="link-column">
-              <h4>Products</h4>
-              <Link href="/contact?product=unifloq">Unifloq</Link>
-              <Link href="/contact?product=trivon">Trivon</Link>
-              <Link href="/products">All Products</Link>
-            </div>
+            <div className="footer-bottom-right">
+              <div className="footer-legal-links">
+                <Link href="/privacy">Privacy Policy</Link>
+                <span className="dot-separator">•</span>
+                <Link href="/privacy">Terms & Conditions</Link>
+                <span className="dot-separator">•</span>
+                <Link href="/contact?type=Custom Software">Security</Link>
+              </div>
 
-            <div className="link-column">
-              <h4>Industries</h4>
-              <Link href="/industries">Healthcare</Link>
-              <Link href="/industries">Finance & Fintech</Link>
-              <Link href="/industries">Logistics</Link>
-              <Link href="/industries">Manufacturing</Link>
-            </div>
-
-            <div className="link-column">
-              <h4>Company</h4>
-              <Link href="/about">About Orynez</Link>
-              <Link href="/contact">Get in Touch</Link>
-              <Link href="/careers">Careers</Link>
-              <Link href="/privacy">Privacy & Legal</Link>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Orynez. Engineering with precision.</p>
-            <div className="footer-bottom-links">
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="#">Terms of Service</Link>
+              <button
+                onClick={scrollToTop}
+                className="footer-back-to-top"
+                aria-label="Scroll back to top">
+                <span>Back to top</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
             </div>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

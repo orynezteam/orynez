@@ -1,159 +1,478 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import HeroBackground from '../../components/HeroBackground';
+import OrynezMeaning from '../../components/OrynezMeaning';
 import '../pages.css';
 
 export default function AboutPage() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const founders = [
+    {
+      name: 'Karthik Raja',
+      role: 'Co-Founder & Chief Technology Officer',
+      tagline: 'The Engineering Mind',
+      image: '/ka.png',
+      bio: 'A college computer science prodigy who spent late nights in the dorm building custom web engines, scalable backend systems, and automated tools. Obsessed with sub-second page loads, clean architecture, and cutting-edge web technologies.',
+      skills: [
+        'Full-Stack Architecture',
+        'AI & Cloud Systems',
+        'Web Performance',
+        'Database Optimization',
+      ],
+      quote:
+        "Software shouldn't just work-it should feel effortless, lightning-fast, and built to withstand massive scale.",
+    },
+    {
+      name: 'Joe Lawrance',
+      role: 'Co-Founder & Chief Executive Officer',
+      tagline: 'The Business & Operations Mind',
+      image: '/joe.png',
+      bio: 'A dynamic college leader with a natural instinct for user psychology, digital marketing, and business execution. Deeply experienced in translating complex client needs into high-converting product strategies and brand growth engines.',
+      skills: [
+        'Brand & Product Strategy',
+        'Digital Marketing',
+        'Operations & Growth',
+        'Client Success',
+      ],
+      quote:
+        "Great technology is useless if it doesn't solve real human problems and drive measurable business growth.",
+    },
+  ];
 
-  useEffect(() => {
-    observerRef.current = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    }, { threshold: 0.1 });
+  const timelineSteps = [
+    {
+      year: '2022',
+      title: 'The College Spark',
+      desc: 'Karthik and Joe, two college friends sitting over midnight coffee, realized traditional software agencies were either too technical without business vision, or too commercial without engineering rigor. They decided to join forces.',
+    },
+    {
+      year: '2023',
+      title: 'Early Client Victories',
+      desc: 'Starting with local startups and mid-market enterprises, Orynez delivered custom web applications and growth marketing strategies that doubled client revenue, establishing a 100% client satisfaction record.',
+    },
+    {
+      year: '2024',
+      title: 'SaaS Tools & Orynez Learn',
+      desc: 'Expanded into building internal SaaS products and launched Orynez Learn-an initiative dedicated to educating thousands of students and developers with real-world tech and business skills.',
+    },
+    {
+      year: 'Present',
+      title: 'Global Enterprise Engine',
+      desc: 'Today, Orynez is a full-service technology powerhouse powering web development, custom software, digital marketing, and tech education across Healthcare, Finance, E-Commerce, and SaaS worldwide.',
+    },
+  ];
 
-    const elements = document.querySelectorAll(".fade-up");
-    elements.forEach((el) => observerRef.current?.observe(el));
-
-    return () => observerRef.current?.disconnect();
-  }, []);
+  const coreValues = [
+    {
+      num: '01',
+      title: 'Engineering Excellence',
+      desc: "We don't cut corners. Every line of code is written for speed, security, and long-term scalability.",
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      ),
+    },
+    {
+      num: '02',
+      title: 'Strategic Impact',
+      desc: 'Every feature we build is directly aligned with business ROI, user conversion, and market growth.',
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+      ),
+    },
+    {
+      num: '03',
+      title: 'Radical Transparency',
+      desc: 'Clear communication, honest timelines, and no hidden complexity-we treat clients as true partners.',
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      ),
+    },
+    {
+      num: '04',
+      title: 'Knowledge Sharing',
+      desc: 'Through Orynez Learn, we believe in elevating the next generation of software engineers and entrepreneurs.',
+      icon: (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <>
+      {/* HERO SECTION */}
       <section className="page-hero">
         <HeroBackground />
-        <div className="hero-overlay"></div>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <span className="eyebrow fade-up">About Orynez</span>
-            <h1 className="fade-up" style={{ transitionDelay: "100ms" }}>We are Orynez.</h1>
-            <p className="page-hero-subtext fade-up" style={{ transitionDelay: "200ms", margin: '0 auto' }}>
-              A team of engineers, designers, and strategists on a mission to make exceptional software accessible to every industry.
+        <div
+          className="container"
+          style={{ textAlign: 'center', position: 'relative', zIndex: 10 }}>
+          <div style={{ maxWidth: '880px', margin: '0 auto' }}>
+            <span className="eyebrow reveal-up">
+              BORN IN COLLEGE • BUILT TO SCALE
+            </span>
+            <h1 className="reveal-up stagger-1">
+              Two Founders. One Visionary Technology Engine.
+            </h1>
+            <p
+              className="page-hero-subtext reveal-up stagger-2"
+              style={{ margin: '0 auto' }}>
+              Orynez was born when two college friends-Karthik, a passionate
+              tech engineer, and Joe, a strategic business thinker-combined
+              their skills to bridge the gap between complex code and real-world
+              market success.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section hero-next">
+      {/* FOUNDERS SECTION */}
+      <section
+        className="section hero-next"
+        style={{ backgroundColor: '#F8FAFC', padding: '100px 24px' }}>
         <div className="container">
-          <span className="eyebrow fade-up">Our Story</span>
-          <div className="grid-2 fade-up" style={{ transitionDelay: "100ms", marginTop: '20px' }}>
-            <div>
-              <p style={{ marginBottom: "24px" }}>
-                Orynez was founded on a simple premise: building high-quality software shouldn't be a painful process. We saw too many businesses struggling with legacy systems, failed digital transformations, and disconnected tools.
-              </p>
-              <p>
-                We started as a small consulting firm helping local businesses digitize their operations. As we grew, we noticed recurring problems across different industries.
-              </p>
-            </div>
-            <div>
-              <p>
-                Today, Orynez operates with a dual focus: providing world-class custom software engineering for our clients, and developing powerful SaaS products that solve universal business challenges. This unique structure allows our product teams to learn from complex enterprise problems, while our consulting teams benefit from the rapid innovation.
-              </p>
-            </div>
+          <div
+            className="text-center reveal-up"
+            style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span className="eyebrow">MEET THE FOUNDERS</span>
+            <h2
+              style={{
+                fontSize: '38px',
+                fontWeight: 800,
+                color: '#0F172A',
+                marginTop: '12px',
+              }}>
+              The Synergy of Code & Strategy
+            </h2>
+            <p
+              style={{
+                color: '#64748B',
+                maxWidth: '680px',
+                margin: '16px auto 0',
+                fontSize: '17px',
+              }}>
+              How CTO Karthik and CEO Joe transformed a college project into an
+              enterprise software company.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <section className="section section-offwhite">
-        <div className="container">
-          <div className="grid-3">
-            <div className="fade-up">
-              <span className="eyebrow">Our Mission</span>
-              <h3>Empowering business speed.</h3>
-              <p style={{ fontStyle: "italic", marginTop: '12px' }}>
-                "To build software that empowers businesses to move faster and smarter."
-              </p>
-            </div>
-            <div className="fade-up" style={{ transitionDelay: "100ms" }}>
-              <span className="eyebrow">Our Vision</span>
-              <h3>Accessible excellence.</h3>
-              <p style={{ fontStyle: "italic", marginTop: '12px' }}>
-                "A world where great software is not a luxury - it's a standard."
-              </p>
-            </div>
-            <div className="fade-up" style={{ transitionDelay: "200ms" }}>
-              <span className="eyebrow">Our Values</span>
-              <div className="tags" style={{ marginTop: '12px' }}>
-                <span className="tag">Integrity</span>
-                <span className="tag">Craftsmanship</span>
-                <span className="tag">Speed</span>
-                <span className="tag">Transparency</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          <div className="grid-2 reveal-up stagger-1" style={{ gap: '32px' }}>
+            {founders.map((founder, idx) => (
+              <div key={idx} className="card about-founder-card">
+                <div>
+                  <div
+                    className="about-founder-header"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '16px',
+                      marginBottom: '20px',
+                    }}>
+                    <img
+                      src={founder.image}
+                      alt={founder.name}
+                      style={{
+                        width: '72px',
+                        height: '72px',
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        border: '3px solid #7C3AED',
+                        boxShadow: '0 8px 20px rgba(124, 58, 237, 0.25)',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <div>
+                      <span
+                        style={{
+                          fontSize: '12px',
+                          fontWeight: 800,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.12em',
+                          color: '#7C3AED',
+                        }}>
+                        {founder.tagline}
+                      </span>
+                      <h3
+                        style={{
+                          fontSize: '24px',
+                          fontWeight: 800,
+                          color: '#0F172A',
+                          margin: '2px 0 0 0',
+                        }}>
+                        {founder.name}
+                      </h3>
+                      <p
+                        style={{
+                          fontSize: '14px',
+                          color: '#64748B',
+                          fontWeight: 600,
+                        }}>
+                        {founder.role}
+                      </p>
+                    </div>
+                  </div>
 
-      {/* <section className="section">
-        <div className="container">
-          <span className="eyebrow fade-up" style={{ textAlign: 'center' }}>Team</span>
-          <h2 className="fade-up" style={{ textAlign: 'center' }}>The people behind Orynez</h2>
+                  <p
+                    style={{
+                      color: '#334155',
+                      fontSize: '16px',
+                      lineHeight: 1.7,
+                      marginBottom: '24px',
+                    }}>
+                    {founder.bio}
+                  </p>
 
-          <div className="grid-4 fade-up" style={{ transitionDelay: "100ms", marginTop: '70px' }}>
-            {[
-              { name: "Karthik Raja", role: "Founder", image: "/karthik.png" },
-              { name: "Joe Lawrance", role: "Co-Founder", image: "/joe.png" },
-              { name: "Mythu", role: "Product Lead", image: "/mythu.png" },
-              { name: "Madhu Mitha", role: "Operations Lead", image: "/madhu.png" }
-            ].map((member, idx) => (
-              <div key={idx} className="fade-up" style={{ textAlign: "center", transitionDelay: `${idx * 100}ms` }}>
-                <div className="team-avatar">
-                  <img src={member.image} alt={member.name} />
+                  <div style={{ marginBottom: '24px' }}>
+                    <span
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        color: '#94A3B8',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.08em',
+                        display: 'block',
+                        marginBottom: '10px',
+                      }}>
+                      Key Expertise
+                    </span>
+                    <div
+                      style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      {founder.skills.map((skill, sIdx) => (
+                        <span
+                          key={sIdx}
+                          style={{
+                            fontSize: '12px',
+                            fontWeight: 700,
+                            padding: '6px 14px',
+                            borderRadius: '100px',
+                            background: '#F1F5F9',
+                            color: '#475569',
+                            border: '1px solid #E2E8F0',
+                          }}>
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <h4 style={{ marginBottom: "4px" }}>{member.name}</h4>
-                <p className="caption">{member.role}</p>
+
+                <div
+                  style={{
+                    padding: '20px',
+                    borderRadius: '16px',
+                    background:
+                      'linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%)',
+                    color: '#FFFFFF',
+                    marginTop: '12px',
+                  }}>
+                  <p
+                    style={{
+                      fontSize: '14px',
+                      fontStyle: 'italic',
+                      lineHeight: 1.6,
+                      margin: 0,
+                      color: '#E2E8F0',
+                    }}>
+                    "{founder.quote}"
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
-      <section className="section section-offwhite">
+      {/* COLLEGE FOUNDERS ORIGINS PHOTO SHOWCASE */}
+      <section
+        className="section"
+        style={{ backgroundColor: '#FFFFFF', padding: '90px 24px' }}>
         <div className="container">
-          <div className="grid-3">
-            <div className="fade-up">
-              <div className="artwork-placeholder" style={{ height: "200px", marginBottom: "24px" }}>
-                <span>Remote-first</span>
-              </div>
-              <h4 style={{ marginBottom: "12px" }}>Remote-first</h4>
-              <p className="caption" style={{ textTransform: 'none', letterSpacing: 'normal' }}>We hire the best talent globally, trusting our team to deliver excellence from anywhere.</p>
+          <div
+            className="grid-2 reveal-up"
+            style={{ alignItems: 'center', gap: '48px' }}>
+            <div>
+              <span className="eyebrow">WHERE IT ALL STARTED</span>
+              <h2
+                style={{
+                  fontSize: '36px',
+                  fontWeight: 800,
+                  color: '#0F172A',
+                  marginTop: '12px',
+                  marginBottom: '20px',
+                  letterSpacing: '-0.02em',
+                }}>
+                From College Roots to Building Industry Enterprise Software
+              </h2>
+              <p
+                style={{
+                  color: '#475569',
+                  fontSize: '17px',
+                  lineHeight: 1.7,
+                  marginBottom: '24px',
+                }}>
+                Orynez was founded during Karthik and Joe's college days. What
+                started as late-night coding sessions, building custom web
+                tools, and defining digital strategies in college dorms quickly
+                evolved into an enterprise technology company serving global
+                clients.
+              </p>
             </div>
 
-            <div className="fade-up" style={{ transitionDelay: "100ms" }}>
-              <div className="artwork-placeholder" style={{ height: "200px", marginBottom: "24px" }}>
-                <span>Collaboration</span>
-              </div>
-              <h4 style={{ marginBottom: "12px" }}>Open collaboration</h4>
-              <p className="caption" style={{ textTransform: 'none', letterSpacing: 'normal' }}>No silos. We believe the best ideas come from diverse teams working transparently.</p>
-            </div>
-
-            <div className="fade-up" style={{ transitionDelay: "200ms" }}>
-              <div className="artwork-placeholder" style={{ height: "200px", marginBottom: "24px" }}>
-                <span>Trust</span>
-              </div>
-              <h4 style={{ marginBottom: "12px" }}>Built on trust</h4>
-              <p className="caption" style={{ textTransform: 'none', letterSpacing: 'normal' }}>We empower our engineers with autonomy and measure success by outcomes.</p>
+            <div
+              style={{
+                position: 'relative',
+                borderRadius: '24px',
+                overflow: 'hidden',
+                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.12)',
+                border: '1px solid #E2E8F0',
+              }}>
+              <img
+                src="/founders.png"
+                alt="Orynez Founders Karthik and Joe during College Days"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block',
+                  objectFit: 'cover',
+                }}
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* <section className="section" style={{ textAlign: "center" }}>
-        <div className="container fade-up">
-          <span className="eyebrow">Work With Us</span>
-          <h2>Join us or start a project.</h2>
-          <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginTop: "40px" }}>
-            <Link href="#" className="btn btn-secondary">View open roles</Link>
-            <Link href="/contact" className="btn btn-primary">Start a project</Link>
+      {/* ORIGIN TIMELINE */}
+      <section
+        className="section"
+        style={{ padding: '90px 24px', backgroundColor: '#F8FAFC' }}>
+        <div className="container">
+          <div
+            className="text-center reveal-up"
+            style={{ textAlign: 'center', marginBottom: '64px' }}>
+            <span className="eyebrow">OUR JOURNEY</span>
+            <h2
+              style={{
+                fontSize: '38px',
+                fontWeight: 800,
+                color: '#0F172A',
+                marginTop: '12px',
+              }}>
+              From College Dorm to Industry Powerhouse
+            </h2>
+          </div>
+
+          <div className="grid-4 reveal-up stagger-1" style={{ gap: '24px' }}>
+            {timelineSteps.map((step, idx) => (
+              <div key={idx} className="card about-timeline-card">
+                <span
+                  style={{
+                    fontSize: '32px',
+                    fontWeight: 900,
+                    background:
+                      'linear-gradient(135deg, #7C3AED 0%, #A855F7 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    display: 'block',
+                    marginBottom: '12px',
+                  }}>
+                  {step.year}
+                </span>
+                <h3
+                  style={{
+                    fontSize: '18px',
+                    fontWeight: 800,
+                    color: '#0F172A',
+                    marginBottom: '10px',
+                  }}>
+                  {step.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: '14px',
+                    color: '#64748B',
+                    lineHeight: 1.65,
+                    margin: 0,
+                  }}>
+                  {step.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
-      </section> */}
+      </section>
+
+      {/* ORYNEZ BRAND STORY / MEANING BEHIND ORYNEZ */}
+      <OrynezMeaning />
+
+      {/* CORE VALUES - WHAT DRIVES US */}
+      <section className="section about-values-section">
+        <div className="container">
+          <div className="text-center reveal-up" style={{ textAlign: 'center', marginBottom: '60px' }}>
+            <span className="eyebrow">WHAT DRIVES US</span>
+            <h2 className="about-values-main-title">
+              Built on Unshakable Principles
+            </h2>
+            <p className="about-values-sub-desc">
+              The core engineering and strategic values that govern every project we deliver.
+            </p>
+          </div>
+
+          <div className="grid-4 reveal-up stagger-1" style={{ gap: '24px' }}>
+            {coreValues.map((val, idx) => (
+              <div key={idx} className="card about-value-card">
+                <div className="about-value-card-header">
+                  <div className="about-value-icon-box">{val.icon}</div>
+                  <span className="about-value-num">{val.num}</span>
+                </div>
+                <h3 className="about-value-title">{val.title}</h3>
+                <p className="about-value-desc">{val.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

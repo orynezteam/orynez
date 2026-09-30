@@ -1,189 +1,854 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from "react";
-import Link from "next/link";
-import "./Home.css";
-import HeroBackground from "../components/HeroBackground";
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import OrynezMeaning from '../components/OrynezMeaning';
+import './Home.css';
 
-export default function Home() {
-  const observerRef = useRef<IntersectionObserver | null>(null);
+// Stat counter item with smooth ease-out interpolation
+function StatCounterItem({
+  target,
+  suffix,
+  label,
+  isVisible,
+}: {
+  target: number;
+  suffix: string;
+  label: string;
+  isVisible: boolean;
+}) {
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    observerRef.current = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    }, { threshold: 0.1 });
+    if (!isVisible) return;
+    let startTime: number | null = null;
+    let animationFrameId: number;
+    const duration = 2000;
 
-    const elements = document.querySelectorAll(".fade-up");
-    elements.forEach((el) => observerRef.current?.observe(el));
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      // Ease out cubic
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(easeOut * target));
 
-    return () => {
-      observerRef.current?.disconnect();
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(step);
+      } else {
+        setCount(target);
+      }
     };
+
+    animationFrameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [target, isVisible]);
+
+  return (
+    <div className="stat-item-watermark">
+      <div className="stat-watermark-num">
+        {count}
+        {suffix}
+      </div>
+      <div className="stat-overlay-label">{label}</div>
+    </div>
+  );
+}
+
+// Top Progress Bar Component
+function ScrollProgressBar({ progress }: { progress: number }) {
+  return (
+    <div className="scroll-progress-container" aria-hidden="true">
+      <div className="scroll-progress-bar" style={{ width: `${progress}%` }} />
+    </div>
+  );
+}
+
+// Floating Back to Top Button with Circular Gauge
+function ScrollToTopButton({ progress }: { progress: number }) {
+  const isActive = progress > 8;
+  const circleRadius = 22;
+  const circumference = 2 * Math.PI * circleRadius; // ~138.2
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <button
+      className={`scroll-to-top-btn ${isActive ? 'is-active' : ''}`}
+      onClick={scrollToTop}
+      aria-label="Scroll back to top"
+      title="Back to top">
+      <svg className="scroll-gauge-svg" viewBox="0 0 52 52">
+        <defs>
+          <linearGradient
+            id="scrollGaugeGrad"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%">
+            <stop offset="0%" stopColor="#7C3AED" />
+            <stop offset="50%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#EC4899" />
+          </linearGradient>
+        </defs>
+        <circle
+          className="scroll-gauge-circle-bg"
+          cx="26"
+          cy="26"
+          r={circleRadius}
+        />
+        <circle
+          className="scroll-gauge-circle-fill"
+          cx="26"
+          cy="26"
+          r={circleRadius}
+          style={{
+            strokeDasharray: circumference,
+            strokeDashoffset: strokeDashoffset,
+          }}
+        />
+      </svg>
+      <svg
+        className="arrow-svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round">
+        <line x1="12" y1="19" x2="12" y2="5" />
+        <polyline points="5 12 12 5 19 12" />
+      </svg>
+    </button>
+  );
+}
+
+export default function Home() {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [statsVisible, setStatsVisible] = useState(false);
+  const statsRef = useRef<HTMLDivElement | null>(null);
+
+  // Typewriter effect state
+  const rotatingWords = [
+    'passion',
+    'purpose',
+    'perfection',
+    'power',
+    'precision',
+  ];
+  const [wordIndex, setWordIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Scroll Progress Listener
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (currentY / docHeight) * 100 : 0;
+
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrollProgress(Math.min(Math.max(progress, 0), 100));
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const services = [
-    { title: "Custom Software Development", desc: "End-to-end development of robust, scalable custom applications tailored to your business needs.", icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" },
-    { title: "SaaS & Product Engineering", desc: "Build, launch, and scale multi-tenant SaaS architectures designed for growth and reliability.", icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" },
-    { title: "Consulting & Strategy", desc: "Strategic guidance to align your technical architecture with your long-term business vision.", icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" }
-  ];
+  // Intersection Observer for Bi-Directional Scroll Animations (Animates IN on scroll down, reverses OUT on scroll back up)
+  useEffect(() => {
+    const observerCallback: IntersectionObserverCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('is-visible');
+          entry.target.classList.remove('visible');
+        }
+      });
+    };
 
-  const products = [
+    const observer = new IntersectionObserver(observerCallback, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px',
+    });
+
+    const selector =
+      '.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .reveal-curtain, .fade-up';
+    const elements = document.querySelectorAll(selector);
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Typewriter logic
+  useEffect(() => {
+    const currentWord = rotatingWords[wordIndex];
+
+    if (isPaused) {
+      const pauseTimer = setTimeout(() => {
+        setIsPaused(false);
+        setIsDeleting(true);
+      }, 1600);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (!isDeleting) {
+      if (displayedText.length < currentWord.length) {
+        const typeTimer = setTimeout(() => {
+          setDisplayedText(currentWord.slice(0, displayedText.length + 1));
+        }, 80);
+        return () => clearTimeout(typeTimer);
+      } else {
+        setIsPaused(true);
+      }
+    } else {
+      if (displayedText.length > 0) {
+        const deleteTimer = setTimeout(() => {
+          setDisplayedText(currentWord.slice(0, displayedText.length - 1));
+        }, 45);
+        return () => clearTimeout(deleteTimer);
+      } else {
+        setIsDeleting(false);
+        setWordIndex((prev) => (prev + 1) % rotatingWords.length);
+      }
+    }
+  }, [displayedText, isDeleting, isPaused, wordIndex]);
+
+  // Testimonials Auto-Slider State
+  const [activeTestimonial, setActiveTestimonial] = useState(1);
+  const [isTestimonialHovered, setIsTestimonialHovered] = useState(false);
+
+  const testimonials = [
     {
-      name: "Unifloq",
-      tag: "All-in-One Platform",
-      image: "/proj-01.png",
-      desc: "An internal company application that consolidates all core business operations into a single, unified platform.",
-      features: ["Employee Management - HR records, onboarding, attendance, leave", "RPayslip Management - Salary processing, payslips, tax, reports", "Project Management - Tasks, timelines, boards, deadlines", " Team Chat - Channels, DMs, file sharing (Slack-like experience)"]
+      name: 'Karthik Sundaram',
+      role: 'Retail Business Owner • Chennai, Tamil Nadu',
+      quote:
+        'Orynez built our complete retail e-commerce website at a very cheap and best price package! We got payment gateway, inventory management, and custom design that other agencies quoted 5x higher for. Our sales doubled in just 2 months!',
+      avatar: '/male01.jpg',
     },
     {
-      name: "Trivon",
-      tag: "Smart PG Management",
-      image: "/proj-02.png",
-      desc: "Digital management platform designed exclusively for the Indian PG accommodation market.",
-      features: ["Smart Food Management", "Financials & Automated Billing", "Operations & Maintenance", "Resident Experience & Community"]
-    }
+      name: 'Anitha Murugan',
+      role: 'Textile Manufacturer • Coimbatore, Tamil Nadu',
+      quote:
+        'Finding such high quality web and software work at a very affordable price in Tamil Nadu was unbelievable. Orynez delivered our business management system super fast, cheap, and best. Their work quality is top class!',
+      avatar: '/girl01.jpg',
+    },
+    {
+      name: 'Senthil Kumar',
+      role: 'Restaurant & Catering • Madurai, Tamil Nadu',
+      quote:
+        'At this budget package, we got everything we needed — website, mobile billing system, and online ordering! Very cheap and best service in India. It helped our daily orders grow tremendously.',
+      avatar: '/male02.jpg',
+    },
+    {
+      name: 'Priya Ramanathan',
+      role: 'Academy Director • Trichy, Tamil Nadu',
+      quote:
+        'Orynez provided extremely good work for our student learning platform. They truly help small and growing businesses. Very affordable cost, best technical support, and full feature package included!',
+      avatar: '/girl02.jpg',
+    },
   ];
+
+  useEffect(() => {
+    if (isTestimonialHovered) return;
+    const interval = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 3800);
+    return () => clearInterval(interval);
+  }, [isTestimonialHovered, testimonials.length]);
+
+  // Stats visibility observer - resets when scrolled away so counter re-animates on scroll back
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setStatsVisible(entries[0].isIntersecting);
+      },
+      { threshold: 0.15 },
+    );
+    if (statsRef.current) {
+      observer.observe(statsRef.current);
+    }
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
+      {/* Top Reading Progress Bar */}
+      <ScrollProgressBar progress={scrollProgress} />
+
+      {/* Floating Back to Top Button */}
+      <ScrollToTopButton progress={scrollProgress} />
+
+      {/* HERO SECTION - CLEAN & STATIC WITHOUT DISTRACTING EFFECTS */}
       <section className="hero">
-        <HeroBackground />
-        <div className="hero-overlay"></div>
-        <div className="container hero-content">
-          <div className="eyebrow-pill fade-up">Software Services & Products</div>
-          <h1 className="fade-up" style={{ transitionDelay: "100ms" }}>
-            We build software that<br />
-            moves industries forward.
-          </h1>
-          <p className="fade-up hero-subtext" style={{ transitionDelay: "200ms" }}>
-            Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.
-          </p>
-          <div className="hero-actions fade-up" style={{ transitionDelay: "300ms" }}>
-            <Link href="/services" className="btn btn-primary">
-              Explore our services
-            </Link>
-            <Link href="/products" className="btn btn-ghost">
-              See our work &rarr;
-            </Link>
+        <div className="container hero-grid">
+          <div className="hero-left">
+            <div className="hero-img-box">
+              <img
+                src="/hero.png"
+                alt="Orynez technology and digital solutions illustration"
+                className="hero-img"
+              />
+            </div>
           </div>
 
-          {/* <div className="trusted-by fade-up" style={{ transitionDelay: "500ms" }}>
-            <p className="caption">Trusted by industry leaders</p>
-            <div className="trusted-logos">
-              <span className="logo-placeholder">ACME</span>
-              <span className="logo-placeholder">GLOBEX</span>
-              <span className="logo-placeholder">SOYLENT</span>
-              <span className="logo-placeholder">INITECH</span>
-              <span className="logo-placeholder">UMBRELLA</span>
+          <div className="hero-right">
+            <span className="hero-category">BUILD • GROW • EVOLVE</span>
+
+            <h1 className="hero-title">
+              We turn technology into{' '}
+              <span className="highlight-purple">business impact.</span>
+            </h1>
+
+            <p className="hero-description">
+              Orynez brings technology, creativity, and digital growth together
+              to build websites, applications, products, and experiences that
+              help businesses move forward.
+            </p>
+
+            <div className="hero-action-row">
+              <Link href="/contact?type=Custom Software" className="btn-primary">
+                Start a Project
+              </Link>
+              <Link href="/services" className="btn-secondary">
+                Explore What We Do
+              </Link>
             </div>
-          </div> */}
+          </div>
         </div>
       </section>
 
-      <section id="services" className="section hero-next">
+      {/* FEATURED UPCOMING WORKSHOP BANNER */}
+      <section className="upcoming-workshop-banner-section">
         <div className="container">
-          <span className="eyebrow fade-up">What We Do</span>
-          <h2 className="fade-up">Our Services</h2>
+          <div className="upcoming-workshop-card">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+              <div style={{
+                background: 'rgba(124, 58, 237, 0.22)',
+                border: '1px solid rgba(192, 132, 252, 0.45)',
+                borderRadius: '16px',
+                padding: '12px 18px',
+                color: '#C084FC',
+                fontWeight: '900',
+                fontSize: '14px',
+                textAlign: 'center',
+                lineHeight: '1.2'
+              }}>
+                UPCOMING<br /><span style={{ fontSize: '11px', color: '#FFFFFF', opacity: 0.8 }}>WORKSHOP</span>
+              </div>
+              <div>
+                <span style={{ fontSize: '12px', fontWeight: '800', color: '#C084FC', letterSpacing: '0.12em' }}>
+                  ORYNEZ LEARN • LIVE ONLINE WORKSHOP
+                </span>
+                <h3 style={{ fontSize: '22px', fontWeight: '900', color: '#FFFFFF', margin: '4px 0 2px' }}>
+                  ASTRA: THE AI SWIFT
+                </h3>
+                <p style={{ fontSize: '14px', color: '#94A3B8', margin: 0 }}>
+                  AI Won’t Replace You. Someone Using AI Might. • 11 October 2026 • ₹349
+                </p>
+              </div>
+            </div>
+            <div>
+              <Link href="/learn/workshops/astra-ai-swift" className="btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }}>
+                View Workshop →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="services-grid" style={{ marginTop: '30px' }}>
-            {services.map((service, idx) => (
-              <div key={idx} className="service-card fade-up" style={{ transitionDelay: `${idx * 100}ms` }}>
-                <div className="service-icon-box">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={service.icon}></path>
+
+      {/* SERVICES SECTION - RICH SCROLL FADE-IN */}
+      <section id="services" className="section services-section">
+        <div className="container">
+          <div className="services-header-row reveal-up">
+            <div className="services-header-left">
+              <span className="services-eyebrow">WHAT WE DO</span>
+              <h2 className="services-main-title">
+                Everything you need to
+                <br />
+                <span className="highlight-purple">build, grow & learn.</span>
+              </h2>
+            </div>
+            <div className="services-header-right">
+              <p>
+                Orynez brings technology, digital growth, and practical learning
+                together to help businesses and people move forward in the
+                digital world.
+              </p>
+              <p>
+                From building digital experiences and business applications to
+                growing brands and teaching the technologies behind them, Orynez
+                creates solutions for the digital future.
+              </p>
+            </div>
+          </div>
+
+          <div className="services-4col-grid">
+            {/* Card 1: Website Development */}
+            <div className="service-col-item reveal-up stagger-1">
+              <div>
+                <div className="service-icon-wrap">
+                  <svg
+                    width="56"
+                    height="56"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    stroke="#7C3AED"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <rect x="8" y="12" width="48" height="40" rx="6" />
+                    <line x1="8" y1="24" x2="56" y2="24" />
+                    <circle cx="16" cy="18" r="2" fill="#7C3AED" />
+                    <circle cx="23" cy="18" r="2" fill="#7C3AED" />
+                    <circle cx="30" cy="18" r="2" fill="#7C3AED" />
+                    <path d="M16 32h16M16 40h24" />
                   </svg>
                 </div>
-                <h3>{service.title}</h3>
-                <p>{service.desc}</p>
-                <Link href="/services" className="card-link">Learn more &rarr;</Link>
+                <h3 className="service-col-title">
+                  Website
+                  <br />
+                  development
+                </h3>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <Link href="/services" className="service-col-link">
+                <span className="read-more-text">Read More</span>
+                <span className="arrow-icon">&rarr;</span>
+              </Link>
+            </div>
 
-      <section className="section section-dark industries-section" style={{ backgroundColor: '#1E1B4B' }}>
-        <div className="container">
-          <div className="text-center">
-            <span className="eyebrow fade-up" style={{ color: '#DDD6FE' }}>Industries We Serve</span>
-            <h2 className="fade-up" style={{ color: '#FFFFFF' }}>One platform. Every industry.</h2>
-          </div>
-
-          <div className="industries-cloud fade-up">
-            {['Healthcare', 'Finance', 'Education', 'Retail', 'Logistics', 'Manufacturing', 'Legal', 'Real Estate', 'Aviation', 'Energy'].map((ind) => (
-              <div key={ind} className="industry-pill">{ind}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-offwhite">
-        <div className="container">
-          <span className="eyebrow fade-up">Our Products</span>
-          <h2 className="fade-up">Software built for the modern world.</h2>
-
-          <div className="products-rows">
-            {products.map((product, idx) => (
-              <div key={product.name} className={`product-row ${idx % 2 === 1 ? 'reverse' : ''} fade-up`}>
-                <div className="product-info">
-                  <span className="tag-accent">{product.tag}</span>
-                  <h3>{product.name}</h3>
-                  <p>{product.desc}</p>
-                  <ul className="feature-list">
-                    {product.features.map(f => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <Link href="/contact" className="btn btn-secondary">
-                    Learn More &rarr;
-                  </Link>
+            {/* Card 2: Web & Software Applications */}
+            <div className="service-col-item reveal-up stagger-2">
+              <div>
+                <div className="service-icon-wrap">
+                  <svg
+                    width="56"
+                    height="56"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    stroke="#7C3AED"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <rect x="10" y="10" width="44" height="44" rx="8" />
+                    <polyline points="22 26 15 32 22 38" />
+                    <polyline points="42 26 49 32 42 38" />
+                    <line x1="35" y1="24" x2="29" y2="40" />
+                  </svg>
                 </div>
-                <div className="product-visual">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="product-image"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
-                </div>
+                <h3 className="service-col-title">
+                  Web & Software
+                  <br />
+                  applications
+                </h3>
               </div>
-            ))}
+              <Link href="/services" className="service-col-link">
+                <span className="read-more-text">Read More</span>
+                <span className="arrow-icon">&rarr;</span>
+              </Link>
+            </div>
+
+            {/* Card 3: Digital Marketing */}
+            <div className="service-col-item reveal-up stagger-3">
+              <div>
+                <div className="service-icon-wrap">
+                  <svg
+                    width="56"
+                    height="56"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    stroke="#7C3AED"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M12 48 L26 34 L36 42 L52 20" />
+                    <polyline points="40 20 52 20 52 32" />
+                    <circle cx="52" cy="20" r="3" fill="#7C3AED" />
+                    <line x1="10" y1="52" x2="54" y2="52" />
+                  </svg>
+                </div>
+                <h3 className="service-col-title">
+                  Digital
+                  <br />
+                  marketing
+                </h3>
+              </div>
+              <Link href="/services" className="service-col-link">
+                <span className="read-more-text">Read More</span>
+                <span className="arrow-icon">&rarr;</span>
+              </Link>
+            </div>
+
+            {/* Card 4: Orynez Learn */}
+            <div className="service-col-item reveal-up stagger-4">
+              <div>
+                <div className="service-icon-wrap">
+                  <svg
+                    width="56"
+                    height="56"
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    stroke="#7C3AED"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <polygon points="32 10 56 22 32 34 8 22 32 10" />
+                    <path d="M16 26v16c0 4 7 8 16 8s16-4 16-8V26" />
+                    <line x1="50" y1="25" x2="50" y2="44" />
+                  </svg>
+                </div>
+                <h3 className="service-col-title">
+                  Orynez
+                  <br />
+                  Learn
+                </h3>
+              </div>
+              <Link href="/services" className="service-col-link">
+                <span className="read-more-text">Read More</span>
+                <span className="arrow-icon">&rarr;</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section stats-section">
-        <div className="container">
-          <div className="stats-row fade-up">
-            <div className="stat-item">
-              <div className="stat-number">5000+</div>
-              <div className="stat-label">Development Hours</div>
+      {/* INDUSTRIES SECTION - STAGGERED FADE & SCALE POP */}
+      <section className="industries-section-bg">
+        <div className="industries-overlay"></div>
+        <div className="container industries-container">
+          <div className="industries-content-left">
+            <div className="industries-header reveal-left">
+              <span className="industries-eyebrow">INDUSTRIES WE SERVE</span>
+              <h2 className="industries-title">
+                Digital solutions
+                <br />
+                for <span className="highlight-purple">every industry.</span>
+              </h2>
+              <p className="industries-subtext">
+                We build digital solutions around the unique needs of your
+                business.
+              </p>
             </div>
-            <div className="stat-item">
-              <div className="stat-number">200+</div>
-              <div className="stat-label">Features Built</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number">1000+</div>
-              <div className="stat-label">Commits Delivered</div>
-            </div>
-            <div className="stat-item">
-              <div className="stat-number">99%</div>
-              <div className="stat-label">Uptime Focus</div>
+
+            <div className="industries-cloud">
+              {[
+                'Healthcare & Pharmacy',
+                'Retail & E-commerce',
+                'Restaurants',
+                'Education',
+                'Manufacturing & Logistics',
+                'Textile & Apparel',
+                'Professional Services',
+                'Sports & Entertainment',
+                'Finance & Banking',
+              ].map((ind, idx) => (
+                <div
+                  key={ind}
+                  className={`industry-pill reveal-scale stagger-${(idx % 6) + 1}`}>
+                  <span className="pill-dot"></span>
+                  {ind}
+                </div>
+              ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="values-row fade-up">
+      {/* EXPERIENCE SECTION - ATTRACTIVE SLIDE FADE & ARTWORK REVEAL */}
+      <section className="section experience-section">
+        <div className="container" style={{ textAlign: 'center' }}>
+          <span
+            className="services-eyebrow reveal-up"
+            style={{ textAlign: 'center' }}>
+            THE ORYNEZ WAY
+          </span>
+
+          <h2 className="experience-title reveal-up stagger-1">
+            From ideas to digital solutions,
+            <br />
+            built with{'  '}
+            <span className="typewriter-word-wrap">
+              <span className="typewriter-text">{displayedText}</span>
+              <span className="typewriter-cursor" aria-hidden="true" />
+            </span>
+          </h2>
+
+          <div className="experience-visual-wrapper">
+            <div className="center-art-box reveal-scale">
+              <img
+                src="/apps.png"
+                alt="Orynez digital solutions"
+                className="center-art-img"
+              />
+            </div>
+
+            <div className="card-overlapping card-left-hours reveal-left stagger-2">
+              <h3 className="card-hours-title">What we build</h3>
+
+              <p className="card-hours-subtext">
+                Digital solutions designed around real business needs.
+              </p>
+
+              <ul className="card-hours-list">
+                <li>
+                  <span className="hours-dot"></span>
+                  Websites & Web Apps
+                </li>
+                <li>
+                  <span className="hours-dot"></span>
+                  Custom Software & ERP
+                </li>
+                <li>
+                  <span className="hours-dot"></span>
+                  Digital Experiences
+                </li>
+              </ul>
+            </div>
+
+            <div className="card-overlapping card-right-relax reveal-right stagger-3">
+              <h3 className="card-relax-title">Let’s build it.</h3>
+
+              <p className="card-relax-subtext">
+                Have an idea, a business problem, or something you want to take
+                digital?
+              </p>
+
+              <Link href="/contact?type=Custom Software" className="btn-our-team">
+                START A PROJECT
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BRAND STORY - WHAT ORYNEZ STANDS FOR */}
+      <OrynezMeaning showPillars={false} />
+
+      {/* TESTIMONIALS SECTION - SMOOTH FADE UP REVEAL */}
+      <section
+        className="section testimonials-slider-section reveal-up"
+        onMouseEnter={() => setIsTestimonialHovered(true)}
+        onMouseLeave={() => setIsTestimonialHovered(false)}>
+        <div className="container">
+          <div className="testimonials-slider-header reveal-up">
+            <span
+              className="services-eyebrow"
+              style={{ textAlign: 'center', marginBottom: '16px' }}>
+              TESTIMONIALS
+            </span>
+            <h2 className="testimonials-slider-title">
+              We appreciate the feedback
+              <br />
+              from our clients
+            </h2>
+          </div>
+
+          <div className="testimonials-slider-grid reveal-up stagger-1">
             {[
-              { t: 'Speed', d: 'We move fast without breaking things. Agile delivery for critical software.' },
-              { t: 'Quality', d: 'Craftsmanship is in our DNA. Clean, maintainable code that scales.' },
-              { t: 'Partnership', d: 'We act as an extension of your team, invested in your long-term success.' }
-            ].map(v => (
-              <div key={v.t} className="value-prop">
+              (activeTestimonial - 1 + testimonials.length) %
+                testimonials.length,
+              activeTestimonial,
+              (activeTestimonial + 1) % testimonials.length,
+            ].map((itemIdx, slotIdx) => {
+              const item = testimonials[itemIdx];
+              const isActive = slotIdx === 1;
+              return (
+                <div key={item.name} className="testimonial-slide-col">
+                  <div
+                    className={`testimonial-box ${
+                      isActive ? 'active' : 'inactive'
+                    }`}>
+                    <div className="testimonial-quote-icon">
+                      <svg
+                        width="32"
+                        height="24"
+                        viewBox="0 0 32 24"
+                        fill={isActive ? '#F472B6' : '#EC4899'}>
+                        <path d="M0 15.2C0 6.8 5.2 1.2 12.8 0L14.4 2.8C10 4.2 7.6 6.8 7 9.4H12.8V24H0V15.2ZM16.8 15.2C16.8 6.8 22 1.2 29.6 0L31.2 2.8C26.8 4.2 24.4 6.8 23.8 9.4H29.6V24H16.8V15.2Z" />
+                      </svg>
+                    </div>
+                    <p className="testimonial-quote-text">{item.quote}</p>
+                    <div className="testimonial-speech-tail" />
+                  </div>
+
+                  <div className="testimonial-client-meta">
+                    <div className="testimonial-avatar-wrap">
+                      <img
+                        src={item.avatar}
+                        alt={item.name}
+                        className="testimonial-avatar-img"
+                      />
+                    </div>
+                    <div className="testimonial-client-name">{item.name}</div>
+                    <div className="testimonial-client-role">{item.role}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="testimonial-dots-row reveal-up stagger-2">
+            {testimonials.map((_, idx) => (
+              <button
+                key={idx}
+                className={`testimonial-dot-btn ${
+                  idx === activeTestimonial ? 'active' : ''
+                }`}
+                onClick={() => setActiveTestimonial(idx)}
+                aria-label={`Go to testimonial ${idx + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MOBILE APP SECTION - SPLIT SLIDE FADE REVEAL */}
+      <section className="section mobile-app-section">
+        <div className="container">
+          <div className="mobile-app-grid">
+            <div className="mobile-app-left reveal-left">
+              <div className="mobile-app-img-box">
+                <img
+                  src="/we.png"
+                  alt="Orynez web application development"
+                  className="mobile-app-img"
+                />
+              </div>
+
+              <div className="mobile-app-black-card reveal-up stagger-2">
+                <h3 className="black-card-text">
+                  We build
+                  <br />
+                  digital
+                  <br />
+                  solutions
+                </h3>
+              </div>
+            </div>
+
+            <div className="mobile-app-right reveal-right stagger-1">
+              <span className="services-eyebrow">WHAT WE BUILD</span>
+
+              <h2 className="mobile-app-title">
+                Powerful web
+                <br />
+                applications built for <br />
+                <span className="highlight-purple">real business needs.</span>
+              </h2>
+
+              <p className="mobile-app-desc">
+                From business platforms and ERP systems to SaaS products and
+                custom applications, we build secure, scalable solutions
+                designed around how your business works.
+              </p>
+
+              <div className="feature-steps-list">
+                <div className="feature-step-row reveal-up stagger-2">
+                  <div className="step-left">
+                    <span className="step-num">01.</span>
+                    <span className="step-title">Business Applications</span>
+                  </div>
+                </div>
+
+                <div className="feature-step-row reveal-up stagger-3">
+                  <div className="step-left">
+                    <span className="step-num">02.</span>
+                    <span className="step-title">Custom Software & SaaS</span>
+                  </div>
+                </div>
+              </div>
+
+              <Link
+                href="/services/web-applications"
+                className="btn-our-portfolio reveal-up stagger-5">
+                EXPLORE APPLICATIONS
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STATS SECTION - COUNTER & STAGGERED FADE-IN */}
+      <section className="section stats-section" ref={statsRef}>
+        <svg
+          className="stats-bg-curves"
+          width="240"
+          height="220"
+          viewBox="0 0 240 220"
+          fill="none"
+          stroke="#CBD5E1"
+          strokeWidth="1.2">
+          <path d="M-40 -40 C70 20 90 150 -40 260" />
+          <path d="M-80 0 C140 40 160 190 -80 280" />
+          <path d="M-120 40 C200 60 220 230 -120 320" />
+        </svg>
+
+        <div className="container">
+          {/* Orynez approach */}
+          <div className="stats-watermark-row reveal-up">
+            <StatCounterItem
+              target={25}
+              suffix="+"
+              label="Projects Delivered"
+              isVisible={statsVisible}
+            />
+
+            <StatCounterItem
+              target={15}
+              suffix="+"
+              label="Digital Solutions"
+              isVisible={statsVisible}
+            />
+
+            <StatCounterItem
+              target={10}
+              suffix="+"
+              label="Technologies Used"
+              isVisible={statsVisible}
+            />
+
+            <StatCounterItem
+              target={3}
+              suffix="+"
+              label="Years of Experience"
+              isVisible={statsVisible}
+            />
+          </div>
+
+          <div className="values-row">
+            {[
+              {
+                t: 'Build',
+                d: 'We turn ideas into websites, applications, and software built around real business needs.',
+              },
+              {
+                t: 'Grow',
+                d: 'We help businesses build their digital presence, reach their audience, and grow online.',
+              },
+              {
+                t: 'Learn',
+                d: 'We make technology practical through projects, training, and hands-on learning.',
+              },
+            ].map((v, idx) => (
+              <div
+                key={v.t}
+                className={`value-prop reveal-up stagger-${idx + 1}`}>
                 <h4>{v.t}</h4>
                 <p>{v.d}</p>
               </div>
@@ -191,33 +856,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* <section className="section section-offwhite testimonials-section">
-        <div className="container">
-          <span className="eyebrow fade-up" style={{ textAlign: 'center' }}>What Clients Say</span>
-          <h2 className="fade-up" style={{ textAlign: 'center' }}>Trusted by innovators globally.</h2>
-
-          <div className="testimonials-grid">
-            {[
-              { n: 'Sarah Jenkins', r: 'Operations Director, FastTrack', t: 'Orynez transformed how we handle logistics. Their custom platform reduced our delivery times by 30%.' },
-              { n: 'Marcus Chen', r: 'CTO, DataSphere Inc.', t: 'The level of engineering quality is unmatched. OrynBase has become the central hub for our intelligence.' },
-              { n: 'Elena Rostova', r: 'Founder, MediCare Connect', t: 'A true partner in every sense. They understood our complex healthcare compliance requirements and delivered.' }
-            ].map((test, idx) => (
-              <div key={idx} className="testimonial-card fade-up" style={{ transitionDelay: `${idx * 100}ms` }}>
-                <div className="stars">★★★★★</div>
-                <p className="testimonial-text">"{test.t}"</p>
-                <div className="testimonial-footer">
-                  <div className="avatar">{test.n[0]}</div>
-                  <div className="client-meta">
-                    <div className="name">{test.n}</div>
-                    <div className="role">{test.r}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
     </>
   );
 }

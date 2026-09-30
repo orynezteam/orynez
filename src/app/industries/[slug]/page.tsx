@@ -101,7 +101,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
           <span className="eyebrow">Innovation</span>
           <h2>Ready to transform {industry.name}?</h2>
           <p style={{ margin: "24px 0 40px", color: "#6B7280" }}>Let's discuss how custom software can transform your operations.</p>
-          <Link href="/contact" className="btn btn-primary">
+          <Link href="/contact?type=Custom Software" className="btn btn-primary">
             Start Your Journey &rarr;
           </Link>
         </div>

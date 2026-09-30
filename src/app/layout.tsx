@@ -1,23 +1,34 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import type { Metadata } from 'next';
+import { Inter, Space_Grotesk } from 'next/font/google';
+import './globals.css';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
 });
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: "Orynez | Built to last. Engineered to scale.",
-  description: "Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.",
+  title: 'Orynez | Built to last. Engineered to scale.',
+  description:
+    'Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.',
   icons: {
-    icon: "/logo-icon.png",
-  }
+    icon: '/logo-icon.png',
+  },
 };
 
-import GlobalBackground from "../components/GlobalBackground";
+import GlobalBackground from '../components/GlobalBackground';
+import ScrollObserver from '../components/ScrollObserver';
+import PageLoader from '../components/PageLoader';
 
 export default function RootLayout({
   children,
@@ -25,9 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <PageLoader />
         <GlobalBackground />
+        <ScrollObserver />
         <Navbar />
         <main>{children}</main>
         <Footer />

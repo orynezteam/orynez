@@ -122,11 +122,11 @@ export default function CareersPage() {
       {/* Perks / Benefits Banner */}
       <section className="section" style={{ backgroundColor: 'var(--dark-bg)', color: '#FFFFFF', overflow: 'hidden' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+          <div className="careers-perks-grid">
             <div className="fade-up">
               <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.5)' }}>Benefits</span>
               <h2 style={{ color: '#FFFFFF', marginBottom: '32px' }}>A workspace that works for you.</h2>
-              <ul style={{ listStyle: 'none', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+              <ul className="careers-benefits-list">
                 <li style={{ display: 'flex', gap: '12px', fontSize: '15px' }}>
                   <span style={{ color: 'var(--primary)' }}>✓</span> 100% Remote-First Culture
                 </li>
@@ -142,7 +142,7 @@ export default function CareersPage() {
               </ul>
             </div>
             <div className="fade-up" style={{ transitionDelay: '200ms' }}>
-              <div style={{ padding: '60px', backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: '32px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div className="careers-quote-box">
                 <p style={{ fontSize: '24px', fontStyle: 'italic', opacity: 0.8, lineHeight: 1.6, marginBottom: '24px' }}>
                   "At Orynez, we don't just solve problems; we define new standards. Every day is an opportunity to learn from the best."
                 </p>
@@ -207,7 +207,7 @@ export default function CareersPage() {
           <p className="fade-up" style={{ margin: "24px auto 48px", maxWidth: "600px", fontSize: '18px', color: 'var(--text-muted)' }}>
             We're always looking for exceptional talent. If you believe you can bring value to Orynez, tell us why.
           </p>
-          <Link href="/contact" className="btn btn-primary" style={{ padding: '18px 48px', fontSize: '18px' }}>
+          <Link href="/contact?type=Job Application" className="btn btn-primary" style={{ padding: '18px 48px', fontSize: '18px' }}>
             Send an Open Application &rarr;
           </Link>
         </div>

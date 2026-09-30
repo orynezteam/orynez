@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import HeroBackground from '@/components/HeroBackground';
 import '../pages.css';
 
@@ -93,7 +94,7 @@ export default function PrivacyPage() {
             <div className="card" style={{ padding: '40px', backgroundColor: 'var(--primary-surface)', border: 'none', textAlign: 'center' }}>
               <h3 style={{ marginBottom: '16px' }}>Contact our Legal Team</h3>
               <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>If you have any questions about these terms, please contact us.</p>
-              <a href="/contact" className="btn btn-primary">Get in Touch</a>
+              <Link href="/contact?type=Custom Software" className="btn btn-primary">Get in Touch</Link>
             </div>
           </div>
         </div>
