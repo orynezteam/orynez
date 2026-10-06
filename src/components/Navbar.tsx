@@ -35,7 +35,11 @@ export default function Navbar() {
   // Secret Admin Shortcut: Ctrl + Shift + A (or Cmd + Shift + A on Mac)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.shiftKey &&
+        (e.key === 'A' || e.key === 'a')
+      ) {
         e.preventDefault();
         window.location.href = '/admin';
       }
@@ -75,16 +79,17 @@ export default function Navbar() {
       path: '/services/digital-marketing',
       desc: 'SEO, campaigns & online growth',
     },
-    {
-      name: 'Orynez Learn',
-      path: '/learn',
-      desc: 'Practical technology education',
-    },
   ];
 
   const isLinkActive = (path: string) => {
     if (path === '/services') {
-      return pathname === '/services' || pathname?.startsWith('/services/');
+      return (
+        (pathname === '/services' || pathname?.startsWith('/services/')) &&
+        pathname !== '/services/orynez-learn'
+      );
+    }
+    if (path === '/learn') {
+      return pathname === '/learn' || pathname?.startsWith('/learn/');
     }
     return pathname === path;
   };

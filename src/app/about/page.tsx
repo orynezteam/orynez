@@ -141,6 +141,54 @@ export default function AboutPage() {
     },
   ];
 
+  const teamMembers = [
+    {
+      name: 'Karthik Raja',
+      role: 'Founder & Chief Technology Officer',
+      badge: 'CTO',
+      avatar: '/ka.png',
+      dept: 'Engineering & AI',
+      linkedin: '#',
+      email: 'founder@orynez.com',
+    },
+    {
+      name: 'Joe Lawrance',
+      role: 'Co-Founder & Chief Executive Officer',
+      badge: 'CEO',
+      avatar: '/joe.png',
+      dept: 'Strategy & Growth',
+      linkedin: '#',
+      email: 'ceo@orynez.com',
+    },
+    {
+      name: 'Varshan',
+      role: 'Chief Operating Officer',
+      badge: 'COO',
+      avatar: '/var.png',
+      dept: 'Global Operations',
+      linkedin: '#',
+      email: 'coo@orynez.com',
+    },
+    {
+      name: 'Mythrehe',
+      role: 'Chief Product Officer',
+      badge: 'CPO',
+      avatar: '/mythu.png',
+      dept: 'Product & UX Design',
+      linkedin: '#',
+      email: 'cpo@orynez.com',
+    },
+    {
+      name: 'Madhu Mitha',
+      role: 'Chief Human Resources Officer',
+      badge: 'CHRO',
+      avatar: '/madhu.png',
+      dept: 'People & Culture',
+      linkedin: '#',
+      email: 'hr@orynez.com',
+    },
+  ];
+
   return (
     <>
       {/* HERO SECTION */}
@@ -449,13 +497,16 @@ export default function AboutPage() {
       {/* CORE VALUES - WHAT DRIVES US */}
       <section className="section about-values-section">
         <div className="container">
-          <div className="text-center reveal-up" style={{ textAlign: 'center', marginBottom: '60px' }}>
+          <div
+            className="text-center reveal-up"
+            style={{ textAlign: 'center', marginBottom: '60px' }}>
             <span className="eyebrow">WHAT DRIVES US</span>
             <h2 className="about-values-main-title">
               Built on Unshakable Principles
             </h2>
             <p className="about-values-sub-desc">
-              The core engineering and strategic values that govern every project we deliver.
+              The core engineering and strategic values that govern every
+              project we deliver.
             </p>
           </div>
 
@@ -469,6 +520,57 @@ export default function AboutPage() {
                 <h3 className="about-value-title">{val.title}</h3>
                 <p className="about-value-desc">{val.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EXECUTIVE TEAM SECTION (COMPACT LIGHT UI) */}
+      <section className="section about-team-section">
+        <div className="container" style={{ position: 'relative', zIndex: 10 }}>
+          <div
+            className="text-center reveal-up"
+            style={{ textAlign: 'center' }}>
+            <span className="eyebrow">THE LEADERSHIP TEAM</span>
+            <h2 className="about-team-main-title">Meet Our Leadership</h2>
+            <p className="about-team-sub-desc">
+              The core team driving engineering, strategy, operations, product,
+              and human capital at Orynez.
+            </p>
+          </div>
+
+          <div className="about-team-grid reveal-up stagger-1">
+            {teamMembers.map((member, idx) => (
+              <a
+                key={idx}
+                href={`mailto:${member.email}`}
+                className="about-team-card"
+                title={`Email ${member.name} (${member.email})`}>
+                <div className="about-team-card-arrow">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                  </svg>
+                </div>
+                <div className="about-team-avatar-wrapper">
+                  <img
+                    src={member.avatar}
+                    alt={`${member.name} - ${member.role}`}
+                    className="about-team-avatar-img"
+                  />
+                </div>
+                <span className="about-team-badge">{member.badge}</span>
+                <h3 className="about-team-name">{member.name}</h3>
+                <p className="about-team-role">{member.role}</p>
+                <p className="about-team-dept">{member.dept}</p>
+              </a>
             ))}
           </div>
         </div>

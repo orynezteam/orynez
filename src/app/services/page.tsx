@@ -11,6 +11,7 @@ import './Services.css';
 interface CoreService {
   id: string;
   number: string;
+  badge?: string;
   title: string;
   shortDesc: string;
   capabilities: string[];
@@ -23,10 +24,17 @@ function ServiceCard({ service }: { service: CoreService }) {
   return (
     <div className="core-service-card">
       <div>
-        <div className="service-card-num">{service.number}</div>
+        <div className="service-card-header-row">
+          <span className="service-card-num">{service.number}</span>
+          {service.badge && (
+            <span className="service-card-badge">{service.badge}</span>
+          )}
+        </div>
         <div className="service-card-icon">{service.icon}</div>
         <h3 className="service-card-title">{service.title}</h3>
         <p className="service-card-desc">{service.shortDesc}</p>
+        <div className="service-card-divider" />
+        <h4 className="service-capabilities-heading">KEY CAPABILITIES</h4>
         <ul className="service-capabilities-list">
           {service.capabilities.map((cap, idx) => (
             <li key={idx} className="service-capability-item">
@@ -49,8 +57,8 @@ function ServiceCard({ service }: { service: CoreService }) {
       <Link href={service.route} className="service-card-link">
         <span>{service.cta}</span>
         <svg
-          width="16"
-          height="16"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -184,20 +192,21 @@ export default function ServicesPage() {
     return () => observer.disconnect();
   }, []);
 
-  // 1. Core 4 Services Data
+  // 1. Core Services Data (3 Core Capabilities)
   const coreServices: CoreService[] = [
     {
       id: 'website-development',
       number: '01',
+      badge: 'High Performance & SEO',
       title: 'Website Development',
       shortDesc:
-        'Modern, responsive websites that give your business a strong and professional digital presence.',
+        'Modern, responsive websites engineered to give your business a high-converting, world-class digital presence.',
       capabilities: [
-        'Business Websites',
-        'Corporate Websites',
-        'Landing Pages',
-        'E-commerce Websites',
-        'Responsive Web Design',
+        'Corporate & Business Websites',
+        'High-Converting Landing Pages',
+        'E-commerce & Storefronts',
+        'SEO & Performance Optimization',
+        'Responsive Pixel-Perfect Design',
       ],
       cta: 'Explore Website Development',
       route: '/services/website-development',
@@ -220,15 +229,16 @@ export default function ServicesPage() {
     {
       id: 'web-applications',
       number: '02',
+      badge: 'Custom Architecture & Scale',
       title: 'Web & Software Applications',
       shortDesc:
-        'Powerful web applications and custom software designed around the way your business actually works.',
+        'Powerful custom software, SaaS platforms, and enterprise web applications tailored to your exact business workflows.',
       capabilities: [
-        'Business Applications',
-        'Custom Software',
-        'ERP Systems',
-        'SaaS Platforms',
-        'Management Systems',
+        'Custom Web Applications',
+        'SaaS Platforms & Dashboards',
+        'ERP & Management Systems',
+        'API & Database Architecture',
+        'Enterprise Software Solutions',
       ],
       cta: 'Explore Applications',
       route: '/services/web-applications',
@@ -250,15 +260,16 @@ export default function ServicesPage() {
     {
       id: 'digital-marketing',
       number: '03',
+      badge: 'Data-Driven ROI & Reach',
       title: 'Digital Marketing',
       shortDesc:
-        'Digital strategies that help businesses build their brand, reach the right audience, and grow online.',
+        'Strategic digital campaigns, SEO, and content strategies that amplify your brand, engage targeted audiences, and accelerate growth.',
       capabilities: [
-        'Social Media',
-        'SEO',
-        'Digital Campaigns',
-        'Content Strategy',
-        'Online Growth',
+        'Search Engine Optimization (SEO)',
+        'Social Media Management',
+        'Targeted Performance Campaigns',
+        'Brand & Content Strategy',
+        'Analytics & Conversion Tracking',
       ],
       cta: 'Explore Digital Marketing',
       route: '/services/digital-marketing',
@@ -275,36 +286,6 @@ export default function ServicesPage() {
           <line x1="18" y1="20" x2="18" y2="10" />
           <line x1="12" y1="20" x2="12" y2="4" />
           <line x1="6" y1="20" x2="6" y2="14" />
-        </svg>
-      ),
-    },
-    {
-      id: 'orynez-learn',
-      number: '04',
-      title: 'Orynez Learn',
-      shortDesc:
-        'Practical technology education that helps students and aspiring developers learn, build real projects, and grow their skills.',
-      capabilities: [
-        'Web Development',
-        'Programming',
-        'Full Stack Development',
-        'Real Projects',
-        'Workshops',
-      ],
-      cta: 'Explore Orynez Learn',
-      route: '/learn',
-      icon: (
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-          <path d="M6 12v5c3 3 9 3 12 0v-5" />
         </svg>
       ),
     },
@@ -378,29 +359,6 @@ export default function ServicesPage() {
       cta: 'Grow With Orynez',
       route: '/contact?type=Digital Marketing',
       badge: 'Expand Digital Reach',
-    },
-    {
-      id: '04',
-      serviceName: 'ORYNEZ LEARN',
-      headline: 'Learn technology by building real things.',
-      description:
-        'Orynez Learn focuses on practical technology education where students and aspiring developers learn concepts, work on projects, and develop skills they can actually use.',
-      capabilities: [
-        'Programming',
-        'Web Development',
-        'Full Stack Development',
-        'Project-Based Learning',
-        'Workshops',
-      ],
-      technologies: [
-        'Full Stack JS/TS',
-        'Python',
-        'Real Projects',
-        'Hands-on Workshops',
-      ],
-      cta: 'Explore Orynez Learn',
-      route: '/learn',
-      badge: 'Practical Tech Education',
     },
   ];
 
@@ -503,9 +461,9 @@ export default function ServicesPage() {
         'Yes. We offer digital marketing strategies focused on search engine optimization (SEO), social media strategy, digital campaigns, content creation, and online brand growth.',
     },
     {
-      question: 'What is Orynez Learn?',
+      question: 'How do I start a service engagement with Orynez?',
       answer:
-        'Orynez Learn is our practical technology education initiative where students and aspiring developers learn web development and programming through hands-on, project-based workshops and real-world application.',
+        'You can start by contacting us via our contact form or emailing contact@orynez.com. We schedule an initial discovery consultation to understand your project goals and scope.',
     },
     {
       question: 'Can I discuss a custom project with Orynez?',
@@ -529,8 +487,8 @@ export default function ServicesPage() {
             <h1 className="services-main-title">Services</h1>
             <p className="services-main-desc">
               Comprehensive digital capabilities designed to help businesses
-              build modern solutions, grow their online presence, and learn
-              technology.
+              build modern web applications, scale software systems, and grow
+              their online presence.
             </p>
           </div>
         </div>
@@ -582,25 +540,25 @@ export default function ServicesPage() {
       </section>
 
       {/* ===================================================================
-         2. FOUR CORE SERVICES SECTION
+         2. CORE SERVICES SECTION (3-COLUMN ULTRA-PREMIUM GRID)
          =================================================================== */}
       <section
         id="services-overview"
-        className="services-4grid-section section">
+        className="services-overview-3grid-section section">
         <div className="container">
           <div className="services-section-header reveal-up">
-            <span className="services-eyebrow">OUR SERVICES</span>
+            <span className="services-eyebrow">OUR CORE CAPABILITIES</span>
             <h2 className="services-section-title">
-              Everything you need to build and grow digitally.
+              Everything you need to{' '}
+              <span className="title-gradient-accent">build and grow digitally.</span>
             </h2>
             <p className="services-section-desc">
-              From your first website to complete business applications, digital
-              growth, and practical technology learning, Orynez brings the right
-              digital capabilities together.
+              From responsive corporate websites to custom web application suites and
+              targeted digital growth, Orynez brings together end-to-end capabilities to scale your business.
             </p>
           </div>
 
-          <div className="services-4grid reveal-up stagger-1">
+          <div className="services-3grid reveal-up stagger-1">
             {coreServices.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}

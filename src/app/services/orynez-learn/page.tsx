@@ -1,3 +1,5 @@
-import OrynezLearnPage from '../../learn/page';
+import { redirect } from 'next/navigation';
 
-export default OrynezLearnPage;
+export default function ServicesOrynezLearnRedirect() {
+  redirect('/learn');
+}

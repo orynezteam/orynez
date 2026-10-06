@@ -4,7 +4,6 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -19,7 +18,10 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Orynez | Built to last. Engineered to scale.',
+  title: {
+    default: 'Orynez | Built to last. Engineered to scale.',
+    template: '%s | Orynez',
+  },
   description:
     'Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.',
   icons: {
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
 import GlobalBackground from '../components/GlobalBackground';
 import ScrollObserver from '../components/ScrollObserver';
 import PageLoader from '../components/PageLoader';
+import RouteTitleUpdater from '../components/RouteTitleUpdater';
 
 export default function RootLayout({
   children,
@@ -40,6 +43,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         <PageLoader />
+        <RouteTitleUpdater />
         <GlobalBackground />
         <ScrollObserver />
         <Navbar />

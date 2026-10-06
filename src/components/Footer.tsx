@@ -24,7 +24,8 @@ export default function Footer() {
       email: email.trim(),
       type: 'Newsletter Subscription',
       detail: 'Stay Connected Footer Form',
-      message: 'Subscribed to Orynez insights on technology, product growth, and design innovation.',
+      message:
+        'Subscribed to Orynez insights on technology, product growth, and design innovation.',
       date: new Date().toLocaleString(),
     };
 
@@ -38,8 +39,13 @@ export default function Footer() {
 
       // Also persist to local storage for Admin Portal display
       try {
-        const existingLeads = JSON.parse(localStorage.getItem('orynez_leads') || '[]');
-        localStorage.setItem('orynez_leads', JSON.stringify([newLead, ...existingLeads]));
+        const existingLeads = JSON.parse(
+          localStorage.getItem('orynez_leads') || '[]',
+        );
+        localStorage.setItem(
+          'orynez_leads',
+          JSON.stringify([newLead, ...existingLeads]),
+        );
       } catch (e) {
         console.error('Local Storage Lead Save Error:', e);
       }
@@ -54,8 +60,13 @@ export default function Footer() {
       console.error('Failed to submit subscription:', err);
       // Still save locally so lead is not lost
       try {
-        const existingLeads = JSON.parse(localStorage.getItem('orynez_leads') || '[]');
-        localStorage.setItem('orynez_leads', JSON.stringify([newLead, ...existingLeads]));
+        const existingLeads = JSON.parse(
+          localStorage.getItem('orynez_leads') || '[]',
+        );
+        localStorage.setItem(
+          'orynez_leads',
+          JSON.stringify([newLead, ...existingLeads]),
+        );
       } catch (e) {}
 
       setIsSubmitting(false);
@@ -104,7 +115,9 @@ export default function Footer() {
           </p>
 
           <div className="cta-button-group reveal-up stagger-4">
-            <Link href="/contact?type=Custom Software" className="btn-cta-primary">
+            <Link
+              href="/contact?type=Custom Software"
+              className="btn-cta-primary">
               <span>Start a Project</span>
               <svg
                 className="btn-arrow-svg"
@@ -138,7 +151,9 @@ export default function Footer() {
               <h2 className="footer-title-gradient">businesses forward.</h2>
             </div>
 
-            <Link href="/contact?type=Custom Software" className="footer-contact-pill">
+            <Link
+              href="/contact?type=Custom Software"
+              className="footer-contact-pill">
               <span>Let's Talk</span>
               <div className="pill-arrow-circle">
                 <svg
@@ -188,7 +203,7 @@ export default function Footer() {
 
               <div className="footer-contact-quick">
                 <a
-                  href="mailto:orynez.team@gmail.com"
+                  href="mailto:contact@orynez.com"
                   className="quick-contact-item">
                   <svg
                     width="15"
@@ -202,7 +217,7 @@ export default function Footer() {
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
-                  <span>orynez.team@gmail.com</span>
+                  <span>contact@orynez.com</span>
                 </a>
               </div>
             </div>
@@ -248,9 +263,9 @@ export default function Footer() {
                     Digital Marketing
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link href="/learn">Orynez Learn</Link>
-                </li>
+                </li> */}
               </ul>
             </div>
 
@@ -263,7 +278,8 @@ export default function Footer() {
               </p>
 
               <form onSubmit={handleSubscribe} className="newsletter-form">
-                <div className={`newsletter-input-wrapper ${subscribed ? 'success' : ''}`}>
+                <div
+                  className={`newsletter-input-wrapper ${subscribed ? 'success' : ''}`}>
                   <input
                     type="email"
                     value={email}
@@ -300,7 +316,18 @@ export default function Footer() {
                 </div>
                 {subscribed && (
                   <p className="newsletter-success-msg">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{ marginRight: '6px' }}>
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
                     Thank you! You're subscribed to Orynez insights.
                   </p>
                 )}
@@ -402,9 +429,9 @@ export default function Footer() {
               <div className="footer-legal-links">
                 <Link href="/privacy">Privacy Policy</Link>
                 <span className="dot-separator">•</span>
-                <Link href="/privacy">Terms & Conditions</Link>
+                <Link href="/terms">Terms & Conditions</Link>
                 <span className="dot-separator">•</span>
-                <Link href="/contact?type=Custom Software">Security</Link>
+                <Link href="/security">Security</Link>
               </div>
 
               <button

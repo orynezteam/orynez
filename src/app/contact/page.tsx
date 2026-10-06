@@ -31,7 +31,7 @@ function ContactFormContent() {
     } else if (typeParam) {
       const raw = typeParam.trim();
       const match = inquiryOptions.find(
-        (opt) => opt.toLowerCase() === raw.toLowerCase()
+        (opt) => opt.toLowerCase() === raw.toLowerCase(),
       );
       if (match) {
         setInquiryType(match);
@@ -97,8 +97,13 @@ function ContactFormContent() {
 
       // Also persist to local storage for Admin Portal display
       try {
-        const existingLeads = JSON.parse(localStorage.getItem('orynez_leads') || '[]');
-        localStorage.setItem('orynez_leads', JSON.stringify([newLead, ...existingLeads]));
+        const existingLeads = JSON.parse(
+          localStorage.getItem('orynez_leads') || '[]',
+        );
+        localStorage.setItem(
+          'orynez_leads',
+          JSON.stringify([newLead, ...existingLeads]),
+        );
       } catch (e) {
         console.error('Local Storage Lead Save Error:', e);
       }
@@ -114,7 +119,7 @@ function ContactFormContent() {
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText('orynez.team@gmail.com');
+    navigator.clipboard.writeText('contact@orynez.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -480,7 +485,7 @@ function ContactFormContent() {
                       color: '#0F172A',
                       marginBottom: '8px',
                     }}>
-                    orynez.team@gmail.com
+                    contact@orynez.com
                   </h3>
                   <p
                     style={{

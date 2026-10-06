@@ -249,7 +249,8 @@
 .services-4col-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0;
+  gap: 0px;
+  padding-left: 40px;
 }
 
 .service-col-item {
