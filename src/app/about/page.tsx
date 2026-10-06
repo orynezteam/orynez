@@ -187,6 +187,15 @@ export default function AboutPage() {
       linkedin: '#',
       email: 'hr@orynez.com',
     },
+    {
+      name: 'Satheesh',
+      role: 'Chief Information Officer',
+      badge: 'CIO',
+      avatar: '/satheesh.png',
+      dept: 'Internal Technology',
+      linkedin: '#',
+      email: 'cio@orynez.com',
+    },
   ];
 
   return (
@@ -564,6 +573,9 @@ export default function AboutPage() {
                     src={member.avatar}
                     alt={`${member.name} - ${member.role}`}
                     className="about-team-avatar-img"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/male01.jpg';
+                    }}
                   />
                 </div>
                 <span className="about-team-badge">{member.badge}</span>
