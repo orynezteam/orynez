@@ -10,6 +10,7 @@ const inter = Inter({
   display: 'swap',
 });
 
+
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
