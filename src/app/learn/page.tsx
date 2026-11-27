@@ -252,7 +252,7 @@ export default function OrynezLearnPage() {
         </div>
       </section>
 
-      {/* Featured Live Workshop Banner */}
+      {/* Upcoming Cohorts Notice */}
       <section className="upcoming-workshop-banner-section" style={{ marginTop: '-30px' }}>
         <div className="container">
           <div className="upcoming-workshop-card">
@@ -268,23 +268,23 @@ export default function OrynezLearnPage() {
                 textAlign: 'center',
                 lineHeight: '1.2'
               }}>
-                UPCOMING<br /><span style={{ fontSize: '11px', color: '#FFFFFF', opacity: 0.8 }}>WORKSHOP</span>
+                UPCOMING<br /><span style={{ fontSize: '11px', color: '#FFFFFF', opacity: 0.8 }}>COHORTS</span>
               </div>
               <div>
                 <span style={{ fontSize: '12px', fontWeight: '800', color: '#C084FC', letterSpacing: '0.12em' }}>
-                  ORYNEZ LEARN • LIVE ONLINE
+                  ORYNEZ LEARN • COHORTS & WORKSHOPS
                 </span>
                 <h3 style={{ fontSize: '22px', fontWeight: '900', color: '#FFFFFF', margin: '4px 0 2px' }}>
-                  ASTRA: THE AI SWIFT
+                  New Engineering Cohorts & Hands-on Sessions
                 </h3>
                 <p style={{ fontSize: '14px', color: '#94A3B8', margin: 0 }}>
-                  AI Won’t Replace You. Someone Using AI Might. • 11 October 2026 • ₹349
+                  Get notified when new live workshop schedules and cohort admissions open.
                 </p>
               </div>
             </div>
             <div>
-              <Link href="/learn/workshops/astra-ai-swift" className="btn-primary" style={{ padding: '12px 24px', fontSize: '14px' }}>
-                View Workshop →
+              <Link href="/contact?type=Consulting&subject=Workshop+Schedule+Inquiry" className="btn-primary" style={{ padding: '12px 24px', fontSize: '14px' }}>
+                Enquire for Next Batch →
               </Link>
             </div>
           </div>
@@ -307,8 +307,8 @@ export default function OrynezLearnPage() {
               learners confidence to build production-grade web applications.
             </p>
             <div className="hero-action-row">
-              <Link href="/contact?type=Consulting" className="btn-primary">
-                Get Syllabus
+              <Link href="/contact?type=Consulting&subject=Syllabus+Request" className="btn-primary">
+                Ask for Syllabus
               </Link>
             </div>
           </div>
@@ -363,8 +363,8 @@ export default function OrynezLearnPage() {
                     ))}
                   </ul>
                 </div>
-                <Link href="/contact?type=Consulting" className="service-card-link">
-                  <span>Enroll In Program</span>
+                <Link href="/contact?type=Consulting&subject=Enrollment+Inquiry" className="service-card-link">
+                  <span>Enquire about Enrolment</span>
                   <svg
                     width="16"
                     height="16"

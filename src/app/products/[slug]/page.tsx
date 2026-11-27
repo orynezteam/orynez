@@ -4,35 +4,105 @@ import { notFound } from 'next/navigation';
 import '../../pages.css';
 import '../Products.css';
 
-// Mock database for products
-const productsDb: Record<string, any> = {
-  "orynflow": {
-    name: "OrynFlow",
-    tagline: "Project automation for modern teams.",
+interface ProductInfo {
+  name: string;
+  tagline: string;
+  tag: string;
+  statusBadge: string;
+  overview: string;
+  features: { title: string; desc: string }[];
+}
+
+// Database of Orynez Products
+const productsDb: Record<string, ProductInfo> = {
+  rivaa: {
+    name: 'Rivaa',
+    tagline: 'Modern digital product engineered by Orynez.',
+    tag: 'Flagship Product',
+    statusBadge: 'In Development / Early Access',
+    overview:
+      'Rivaa is a dedicated digital solution developed by Orynez. Detailed product specifications, feature documentation, and release schedules are available upon direct enquiry.',
     features: [
-      { title: "Workflow Builder", desc: "Drag-and-drop interface to create custom automated workflows without coding." },
-      { title: "Real-time Dashboards", desc: "Live views of project progress, bottlenecks, and team capacity." },
-      { title: "Smart Assignments", desc: "AI-driven task allocation based on team member skills and availability." }
-    ]
+      {
+        title: 'Modern Architecture',
+        desc: 'Engineered with scalable modern frameworks designed for performance and reliability.',
+      },
+      {
+        title: 'Enterprise Workflow Ready',
+        desc: 'Built to seamlessly integrate into existing business processes and digital pipelines.',
+      },
+      {
+        title: 'Roadmap & Custom Deployments',
+        desc: 'Product roadmap and dedicated deployment options tailored to organizational needs.',
+      },
+    ],
   },
-  "orynbase": {
-    name: "OrynBase",
-    tagline: "Your unified data layer.",
+  'orynez-daily': {
+    name: 'Orynez Daily',
+    tagline: 'Operational productivity and workflow platform.',
+    tag: 'Productivity Platform',
+    statusBadge: 'In Development / Early Access',
+    overview:
+      'Orynez Daily is an internal digital platform created to streamline daily workflows and operational routines. Comprehensive feature breakdowns and pilot access are provided upon request.',
     features: [
-      { title: "Universal Connectors", desc: "Pre-built integrations for over 200 popular SaaS applications." },
-      { title: "Visual BI Builder", desc: "Create interactive reports and dashboards in minutes, not days." },
-      { title: "Data Governance", desc: "Enterprise-grade access controls, auditing, and compliance tools." }
-    ]
+      {
+        title: 'Workflow Simplification',
+        desc: 'Designed to reduce daily administrative overhead and centralize team operations.',
+      },
+      {
+        title: 'Connected Operations',
+        desc: 'Brings daily tasks, communication checkpoints, and milestones into one coordinated environment.',
+      },
+      {
+        title: 'Custom Scoping',
+        desc: 'Flexible configuration to match distinct team workflows and requirements.',
+      },
+    ],
   },
-  "oryndesk": {
-    name: "OrynDesk",
-    tagline: "Support software built for scale.",
+  unifloq: {
+    name: 'Unifloq',
+    tagline: 'Unified business operations and workforce management.',
+    tag: 'All-in-One Platform',
+    statusBadge: 'Active Platform',
+    overview:
+      'Consolidates internal company operations into a single environment covering employee records, payroll, project timelines, and team communication.',
     features: [
-      { title: "Omnichannel Inbox", desc: "Unify email, chat, social media, and phone support in one view." },
-      { title: "AI Draft Assist", desc: "Automatically draft responses based on past successful resolutions." },
-      { title: "Self-service Portals", desc: "Deploy intelligent knowledge bases that deflect up to 40% of tickets." }
-    ]
-  }
+      {
+        title: 'Employee & HR Records',
+        desc: 'Centralized directory for employee profiles, attendance, leave requests, and onboarding records.',
+      },
+      {
+        title: 'Project Coordination',
+        desc: 'Integrated boards, milestone tracking, and task allocation for technical and operations teams.',
+      },
+      {
+        title: 'Direct Communication',
+        desc: 'Organized channels and direct messaging designed for team alignment.',
+      },
+    ],
+  },
+  trivon: {
+    name: 'Trivon',
+    tagline: 'Digital management platform for modern living & accommodations.',
+    tag: 'Accommodation Management',
+    statusBadge: 'Active Platform',
+    overview:
+      'Management platform designed for accommodation operations, resident onboarding, billing automation, and facilities coordination.',
+    features: [
+      {
+        title: 'Resident Experience',
+        desc: 'Streamlined check-in, maintenance ticketing, and resident notices in one portal.',
+      },
+      {
+        title: 'Billing & Accounting',
+        desc: 'Automated monthly invoicing, payment status monitoring, and financial logging.',
+      },
+      {
+        title: 'Facility Operations',
+        desc: 'Facility inventory, vendor coordination, and maintenance scheduling.',
+      },
+    ],
+  },
 };
 
 export function generateStaticParams() {
@@ -41,7 +111,11 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const resolvedParams = await params;
   const product = productsDb[resolvedParams.slug];
 
@@ -53,91 +127,181 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <>
       <section className="product-hero">
         <div className="container">
-          <Link href="/products" className="caption" style={{ color: "rgba(255,255,255,0.5)", marginBottom: "32px", display: 'block' }}>
+          <Link
+            href="/products"
+            className="caption"
+            style={{
+              color: 'rgba(255,255,255,0.6)',
+              marginBottom: '32px',
+              display: 'inline-block',
+            }}>
             &larr; Back to Products
           </Link>
-          <span className="eyebrow" style={{ color: '#FECACA', textAlign: 'center' }}>Software Solution</span>
-          <h1 className="fade-up" style={{ color: '#FFFFFF' }}>{product.name}</h1>
-          <p className="page-hero-subtext fade-up" style={{ color: "rgba(255,255,255,0.7)", margin: "0 auto", transitionDelay: "100ms" }}>
+          <div style={{ textAlign: 'center' }}>
+            <span
+              className="eyebrow"
+              style={{
+                color: '#C084FC',
+                background: 'rgba(124, 58, 237, 0.25)',
+                padding: '4px 14px',
+                borderRadius: '100px',
+                display: 'inline-block',
+                marginBottom: '16px',
+              }}>
+              {product.statusBadge}
+            </span>
+          </div>
+          <h1 className="fade-up" style={{ color: '#FFFFFF', textAlign: 'center' }}>
+            {product.name}
+          </h1>
+          <p
+            className="page-hero-subtext fade-up"
+            style={{
+              color: 'rgba(255,255,255,0.75)',
+              margin: '0 auto',
+              textAlign: 'center',
+              maxWidth: '720px',
+              transitionDelay: '100ms',
+            }}>
             {product.tagline}
           </p>
-          
-          <div className="product-hero-mockup fade-up" style={{ transitionDelay: "200ms" }}>
-            <span style={{ fontSize: '48px', opacity: 0.05, fontWeight: 800 }}>{product.name}</span>
+
+          <div
+            className="product-hero-mockup fade-up"
+            style={{
+              transitionDelay: '200ms',
+              marginTop: '40px',
+              padding: '60px 20px',
+              background: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '20px',
+              textAlign: 'center',
+            }}>
+            <span
+              style={{
+                fontSize: '40px',
+                opacity: 0.25,
+                fontWeight: 800,
+                color: '#FFFFFF',
+                letterSpacing: '0.08em',
+              }}>
+              {product.name.toUpperCase()}
+            </span>
+            <p
+              style={{
+                color: 'rgba(255,255,255,0.6)',
+                fontSize: '14px',
+                marginTop: '12px',
+                marginBottom: 0,
+              }}>
+              {product.overview}
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      {/* CORE CAPABILITIES */}
+      <section className="section" style={{ backgroundColor: '#F8FAFC' }}>
         <div className="container">
           <div className="text-center" style={{ marginBottom: '60px' }}>
-            <span className="eyebrow fade-up">Capabilities</span>
-            <h2 className="fade-up">Core Features</h2>
+            <span className="eyebrow fade-up">ARCHITECTURE & CAPABILITIES</span>
+            <h2 className="fade-up" style={{ fontSize: '32px', fontWeight: 800 }}>
+              Product Highlights
+            </h2>
+            <p
+              className="fade-up"
+              style={{ color: '#64748B', maxWidth: '640px', margin: '12px auto 0' }}>
+              Built with engineering rigor to satisfy modern operational and scalability standards.
+            </p>
           </div>
-          
-          <div className="grid-3">
-            {product.features.map((feature: any, idx: number) => (
-              <div key={idx} className="card fade-up" style={{ transitionDelay: `${idx * 100}ms` }}>
-                <div className="card-icon">✨</div>
-                <h3>{feature.title}</h3>
-                <p>{feature.desc}</p>
+
+          <div className="grid-3" style={{ gap: '24px' }}>
+            {product.features.map((feature, idx: number) => (
+              <div
+                key={idx}
+                className="card fade-up"
+                style={{
+                  transitionDelay: `${idx * 100}ms`,
+                  background: '#FFFFFF',
+                  padding: '32px 24px',
+                  borderRadius: '16px',
+                  border: '1px solid #E2E8F0',
+                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
+                }}>
+                <div
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '10px',
+                    background: '#EDE9FE',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#7C3AED',
+                    fontWeight: 800,
+                    marginBottom: '18px',
+                  }}>
+                  0{idx + 1}
+                </div>
+                <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '10px', color: '#0F172A' }}>
+                  {feature.title}
+                </h3>
+                <p style={{ margin: 0, color: '#64748B', fontSize: '14px', lineHeight: '1.6' }}>
+                  {feature.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-offwhite">
-        <div className="container">
-          <div className="text-center" style={{ marginBottom: '60px' }}>
-            <span className="eyebrow fade-up">Pricing</span>
-            <h2 className="fade-up">Simple, transparent plans</h2>
+      {/* PRICING & DEPLOYMENT MODEL */}
+      <section className="section" style={{ backgroundColor: '#FFFFFF', textAlign: 'center' }}>
+        <div className="container" style={{ maxWidth: '780px', margin: '0 auto' }}>
+          <div style={{ marginBottom: '32px' }}>
+            <span className="eyebrow fade-up">CUSTOM QUOTE MODEL</span>
+            <h2 className="fade-up" style={{ fontSize: '32px', fontWeight: 800, marginTop: '8px' }}>
+              Pricing & Deployment
+            </h2>
+            <p className="fade-up" style={{ color: '#64748B', fontSize: '16px', lineHeight: '1.7', marginTop: '16px' }}>
+              Orynez operates on a transparent, tailored quote model based on project scope, customization
+              requirements, user volume, and cloud hosting architecture. We do not impose rigid or arbitrary tiers.
+            </p>
           </div>
-          
-          <div className="pricing-grid">
-            <div className="pricing-card fade-up">
-              <span className="eyebrow">Starter</span>
-              <div className="price">$49<span>/mo</span></div>
-              <ul className="product-features" style={{ margin: "32px 0", textAlign: "left" }}>
-                <li><span className="feature-dot"></span> Up to 5 users</li>
-                <li><span className="feature-dot"></span> Basic analytics</li>
-                <li><span className="feature-dot"></span> Community support</li>
-              </ul>
-              <button className="btn btn-secondary" style={{ width: "100%" }}>Start Free Trial</button>
-            </div>
-            
-            <div className="pricing-card popular fade-up" style={{ transitionDelay: '100ms' }}>
-              <div className="popular-badge">Most Popular</div>
-              <span className="eyebrow">Professional</span>
-              <div className="price">$99<span>/mo</span></div>
-              <ul className="product-features" style={{ margin: "32px 0", textAlign: "left" }}>
-                <li><span className="feature-dot"></span> Up to 20 users</li>
-                <li><span className="feature-dot"></span> Advanced integrations</li>
-                <li><span className="feature-dot"></span> Priority support</li>
-              </ul>
-              <button className="btn btn-primary" style={{ width: "100%" }}>Start Free Trial</button>
-            </div>
-            
-            <div className="pricing-card fade-up" style={{ transitionDelay: '200ms' }}>
-              <span className="eyebrow">Enterprise</span>
-              <div className="price">Custom</div>
-              <ul className="product-features" style={{ margin: "32px 0", textAlign: "left" }}>
-                <li><span className="feature-dot"></span> Unlimited users</li>
-                <li><span className="feature-dot"></span> Custom engineering</li>
-                <li><span className="feature-dot"></span> 24/7 dedicated help</li>
-              </ul>
-              <button className="btn btn-secondary" style={{ width: "100%" }}>Contact Sales</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="section" style={{ textAlign: "center" }}>
-        <div className="container">
-          <span className="eyebrow fade-up">Scale Up</span>
-          <h2 className="fade-up">Ready to transform your workflow?</h2>
-          <p className="fade-up" style={{ margin: "24px 0 40px", color: "#6B7280" }}>Join thousands of teams already using {product.name}.</p>
-          <button className="btn btn-primary">Request a custom demo &rarr;</button>
+          <div
+            style={{
+              padding: '36px',
+              borderRadius: '20px',
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              textAlign: 'left',
+              marginBottom: '40px',
+            }}>
+            <h4 style={{ fontSize: '18px', fontWeight: 700, color: '#0F172A', marginBottom: '12px' }}>
+              How engagement works:
+            </h4>
+            <ul style={{ margin: 0, paddingLeft: '20px', color: '#475569', fontSize: '15px', lineHeight: '1.8' }}>
+              <li><strong>Discovery & Scoping:</strong> We understand your workflow requirements, technical specs, and team size.</li>
+              <li><strong>Custom Proposal:</strong> You receive a clear, milestone-driven quote tailored to your exact deployment needs.</li>
+              <li><strong>Ongoing Maintenance:</strong> SLA-backed maintenance and dedicated engineering support.</li>
+            </ul>
+          </div>
+
+          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link
+              href={`/contact?type=Product Inquiry&product=${encodeURIComponent(product.name)}`}
+              className="btn btn-primary"
+              style={{ padding: '14px 32px', fontSize: '15px' }}>
+              Enquire about {product.name} &rarr;
+            </Link>
+            <Link
+              href="/products"
+              className="btn btn-secondary"
+              style={{ padding: '14px 24px', fontSize: '15px' }}>
+              Back to Products
+            </Link>
+          </div>
         </div>
       </section>
     </>

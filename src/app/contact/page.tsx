@@ -11,6 +11,7 @@ function ContactFormContent() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   const [inquiryType, setInquiryType] = useState<string>('Custom Software');
   const [selectedJob, setSelectedJob] = useState<string>('');
+  const [selectedProduct, setSelectedProduct] = useState<string>('Rivaa');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -24,10 +25,16 @@ function ContactFormContent() {
   useEffect(() => {
     const jobParam = searchParams.get('job');
     const typeParam = searchParams.get('type') || searchParams.get('service');
+    const productParam = searchParams.get('product');
+    const industryParam = searchParams.get('industry');
+    const subjectParam = searchParams.get('subject');
 
     if (jobParam) {
       setInquiryType('Job Application');
       setSelectedJob(jobParam);
+    } else if (productParam) {
+      setInquiryType('Product Inquiry');
+      setSelectedProduct(productParam);
     } else if (typeParam) {
       const raw = typeParam.trim();
       const match = inquiryOptions.find(
@@ -56,6 +63,18 @@ function ContactFormContent() {
         }
       }
     }
+
+    if (industryParam && !formData.message) {
+      setFormData((prev) => ({
+        ...prev,
+        message: prev.message || `Inquiring about custom solutions for ${industryParam}.`,
+      }));
+    } else if (subjectParam && !formData.message) {
+      setFormData((prev) => ({
+        ...prev,
+        message: prev.message || `Inquiring regarding: ${subjectParam.replace(/\+/g, ' ')}.`,
+      }));
+    }
   }, [searchParams]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,8 +87,7 @@ function ContactFormContent() {
 
     let detailValue = '';
     if (inquiryType === 'Product Inquiry') {
-      const prodSelect = (e.target as any).elements.productSelect?.value;
-      detailValue = prodSelect || 'Unifloq';
+      detailValue = selectedProduct || 'Rivaa';
     } else if (inquiryType === 'Job Application') {
       detailValue = selectedJob || 'General Application';
     } else {
@@ -319,11 +337,13 @@ function ContactFormContent() {
                         <label
                           className="form-label"
                           style={{ fontWeight: 700, color: '#1E293B' }}>
-                          Select SaaS Product
+                          Select Product
                         </label>
                         <select
                           className="form-control"
                           name="productSelect"
+                          value={selectedProduct}
+                          onChange={(e) => setSelectedProduct(e.target.value)}
                           style={{
                             padding: '14px 18px',
                             borderRadius: '12px',
@@ -332,14 +352,17 @@ function ContactFormContent() {
                             width: '100%',
                             backgroundColor: '#F8FAFC',
                           }}>
+                          <option value="Rivaa">
+                            Rivaa (Digital Platform)
+                          </option>
+                          <option value="Orynez Daily">
+                            Orynez Daily (Productivity Platform)
+                          </option>
                           <option value="Unifloq">
-                            OrynFlow (Workflow Automation)
+                            Unifloq (Business Operations)
                           </option>
                           <option value="Trivon">
-                            OrynBase (Database Engine)
-                          </option>
-                          <option value="OrynDesk">
-                            OrynDesk (Support Desk)
+                            Trivon (Smart Living & Accommodation)
                           </option>
                         </select>
                       </>

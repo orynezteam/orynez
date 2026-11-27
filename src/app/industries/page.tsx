@@ -17,6 +17,7 @@ interface IndustrySector {
 }
 
 interface SectorCard {
+  id: string;
   name: string;
   description: string;
   icon: React.ReactNode;
@@ -176,6 +177,7 @@ export default function IndustriesPage() {
 
   const additionalSectors: SectorCard[] = [
     {
+      id: 'proptech',
       name: 'Real Estate & PropTech',
       description: 'Property management dashboards, Virtual tours & CRM sync.',
       icon: (
@@ -194,6 +196,7 @@ export default function IndustriesPage() {
       ),
     },
     {
+      id: 'edtech',
       name: 'Education & EdTech',
       description:
         'Interactive learning portals, LMS platforms & student analytics.',
@@ -213,6 +216,7 @@ export default function IndustriesPage() {
       ),
     },
     {
+      id: 'manufacturing',
       name: 'Manufacturing & Industry 4.0',
       description:
         'IoT sensor monitoring, maintenance tracking & plant automation.',
@@ -233,6 +237,7 @@ export default function IndustriesPage() {
       ),
     },
     {
+      id: 'energy',
       name: 'Energy & Utilities',
       description:
         'Smart grid data pipelines, usage dashboards & sustainability metrics.',
@@ -251,6 +256,7 @@ export default function IndustriesPage() {
       ),
     },
     {
+      id: 'legal',
       name: 'Legal & Professional Services',
       description:
         'Secure document management, contract workflows & portal security.',
@@ -271,6 +277,7 @@ export default function IndustriesPage() {
       ),
     },
     {
+      id: 'agtech',
       name: 'Smart Agriculture & AgTech',
       description:
         'Crop health tracking, weather data sync & yield forecasting.',
@@ -423,21 +430,26 @@ export default function IndustriesPage() {
                     ))}
                   </ul>
                 </div>
-                <Link href="/contact?type=Custom Software" className="service-card-link">
-                  <span>Build For {sector.name.split(' ')[0]}</span>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </Link>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '24px', flexWrap: 'wrap', gap: '12px' }}>
+                  <Link href={`/industries/${sector.id}`} style={{ fontSize: '14px', fontWeight: 700, color: '#7C3AED' }}>
+                    View Sector Details →
+                  </Link>
+                  <Link href={`/contact?type=Custom Software&industry=${encodeURIComponent(sector.name)}`} className="service-card-link" style={{ marginTop: 0 }}>
+                    <span>Enquire for {sector.name.split(' ')[0]}</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -456,14 +468,24 @@ export default function IndustriesPage() {
             </p>
           </div>
 
-          <div className="build-cards-grid reveal-up stagger-1">
+          <div className="industries-sectors-grid reveal-up stagger-1">
             {additionalSectors.map((card) => (
-              <div key={card.name} className="build-card">
-                <div style={{ marginBottom: '14px' }}>{card.icon}</div>
-                <h3 className="build-card-type" style={{ fontSize: '18px' }}>
-                  {card.name}
-                </h3>
-                <p className="build-card-text">{card.description}</p>
+              <div key={card.id} className="build-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div>
+                  <div style={{ marginBottom: '14px' }}>{card.icon}</div>
+                  <h3 className="build-card-type" style={{ fontSize: '18px' }}>
+                    {card.name}
+                  </h3>
+                  <p className="build-card-text">{card.description}</p>
+                </div>
+                <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Link href={`/industries/${card.id}`} style={{ fontSize: '13px', fontWeight: 700, color: '#7C3AED' }}>
+                    View Sector →
+                  </Link>
+                  <Link href={`/contact?type=Custom Software&industry=${encodeURIComponent(card.name)}`} style={{ fontSize: '13px', fontWeight: 600, color: '#64748B' }}>
+                    Enquire
+                  </Link>
+                </div>
               </div>
             ))}
           </div>

@@ -172,13 +172,52 @@
   overflow: hidden;
 }
 
-.services-3grid,
-.services-4grid {
+.services-3grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
   max-width: 1280px;
   margin: 0 auto;
+}
+
+.services-4grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.services-4grid .core-service-card {
+  padding: 30px 20px;
+  border-radius: 20px;
+}
+
+.services-4grid .service-card-title {
+  font-size: 20px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.services-4grid .service-card-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.services-4grid .service-capabilities-list {
+  gap: 10px;
+}
+
+.services-4grid .service-capability-item {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.services-4grid .service-capability-item svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
 }
 
 .title-gradient-accent {
@@ -763,6 +802,13 @@
   gap: 24px;
 }
 
+.industries-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
 .build-card {
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
@@ -1296,7 +1342,8 @@
 
   .services-3grid,
   .services-4grid,
-  .build-cards-grid {
+  .build-cards-grid,
+  .industries-sectors-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1352,7 +1399,8 @@
 
   .services-3grid,
   .services-4grid,
-  .build-cards-grid {
+  .build-cards-grid,
+  .industries-sectors-grid {
     grid-template-columns: 1fr;
   }
 

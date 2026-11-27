@@ -9,17 +9,45 @@ import './Products.css';
 export default function ProductsPage() {
   const products = [
     {
+      slug: 'rivaa',
+      name: 'Rivaa',
+      tag: 'Flagship Digital Product',
+      headline: 'Modern digital product engineered by Orynez.',
+      description:
+        'Dedicated digital platform currently in active development. Detailed specifications, early access availability, and roadmap details are available upon inquiry.',
+      features: [
+        'Architecture and core systems currently in development',
+        'Engineered for modern business workflows and scalability',
+        'Tailored deployment models and integration options',
+      ],
+      image: '',
+    },
+    {
+      slug: 'orynez-daily',
+      name: 'Orynez Daily',
+      tag: 'Productivity Platform',
+      headline: 'Operational productivity and workflow platform.',
+      description:
+        'Digital platform designed to coordinate daily team operations and workflow routines. Product details and pilot access available upon inquiry.',
+      features: [
+        'Daily operational and workflow coordination',
+        'Streamlined team communication checkpoints',
+        'Full feature details and pilot access on request',
+      ],
+      image: '',
+    },
+    {
       slug: 'unifloq',
       name: 'Unifloq',
       tag: 'All-in-One Platform',
       headline: 'Consolidate your business operations.',
       description:
-        'An internal company application that consolidates all core business operations into a single, unified platform.',
+        'An internal company application that consolidates core business operations into a single, unified platform.',
       features: [
         'Employee Management - HR records, onboarding, attendance, leave',
         'Payslip Management - Salary processing, payslips, tax, reports',
         'Project Management - Tasks, timelines, boards, deadlines',
-        'Team Chat - Channels, DMs, file sharing (Slack-like experience)',
+        'Team Chat - Channels, DMs, file sharing',
       ],
       image: '/proj-01.png',
     },
@@ -54,7 +82,7 @@ export default function ProductsPage() {
             <p
               className="page-hero-subtext reveal-up stagger-2"
               style={{ margin: '0 auto' }}>
-              Beyond client work, Orynez builds its own suite of tools-designed
+              Beyond client work, Orynez builds its own suite of tools—designed
               to solve real problems for real teams.
             </p>
           </div>
@@ -83,12 +111,18 @@ export default function ProductsPage() {
                     ))}
                   </ul>
 
-                  <Link
-                    href="/contact?type=Product Inquiry"
-                    className="btn btn-primary reveal-up stagger-5"
-                    style={{ marginTop: '32px' }}>
-                    Learn More &rarr;
-                  </Link>
+                  <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginTop: '32px', flexWrap: 'wrap' }}>
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="btn btn-primary reveal-up stagger-5">
+                      View Product Details &rarr;
+                    </Link>
+                    <Link
+                      href={`/contact?type=Product Inquiry&product=${encodeURIComponent(product.name)}`}
+                      className="btn btn-secondary reveal-up stagger-5">
+                      Enquire
+                    </Link>
+                  </div>
                 </div>
                 <div className="product-list-image reveal-scale">
                   {product.image ? (
@@ -102,9 +136,12 @@ export default function ProductsPage() {
                       }}
                     />
                   ) : (
-                    <div className="artwork-placeholder">
-                      <span style={{ fontSize: '32px', opacity: 0.1 }}>
+                    <div className="artwork-placeholder" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(168, 85, 247, 0.05) 100%)', borderRadius: '16px', border: '1px dashed #CBD5E1', minHeight: '260px' }}>
+                      <span style={{ fontSize: '32px', fontWeight: 800, color: '#7C3AED', opacity: 0.7 }}>
                         {product.name}
+                      </span>
+                      <span style={{ fontSize: '13px', color: '#94A3B8', marginTop: '8px', fontWeight: 600 }}>
+                        In Active Development
                       </span>
                     </div>
                   )}

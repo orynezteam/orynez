@@ -333,7 +333,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED UPCOMING WORKSHOP BANNER */}
+      {/* ORYNEZ LEARN BANNER */}
       <section className="upcoming-workshop-banner-section">
         <div className="container">
           <div className="upcoming-workshop-card">
@@ -349,23 +349,23 @@ export default function Home() {
                 textAlign: 'center',
                 lineHeight: '1.2'
               }}>
-                UPCOMING<br /><span style={{ fontSize: '11px', color: '#FFFFFF', opacity: 0.8 }}>WORKSHOP</span>
+                PRACTICAL<br /><span style={{ fontSize: '11px', color: '#FFFFFF', opacity: 0.8 }}>LEARNING</span>
               </div>
               <div>
                 <span style={{ fontSize: '12px', fontWeight: '800', color: '#C084FC', letterSpacing: '0.12em' }}>
-                  ORYNEZ LEARN • LIVE ONLINE WORKSHOP
+                  ORYNEZ LEARN • TECH & SKILLS
                 </span>
                 <h3 style={{ fontSize: '22px', fontWeight: '900', color: '#FFFFFF', margin: '4px 0 2px' }}>
-                  ASTRA: THE AI SWIFT
+                  Master Modern Tech & Full-Stack Engineering
                 </h3>
                 <p style={{ fontSize: '14px', color: '#94A3B8', margin: 0 }}>
-                  AI Won’t Replace You. Someone Using AI Might. • 11 October 2026 • ₹349
+                  Learn by building real-world software, modern web platforms, and production systems.
                 </p>
               </div>
             </div>
             <div>
-              <Link href="/learn/workshops/astra-ai-swift" className="btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }}>
-                View Workshop →
+              <Link href="/learn" className="btn-primary" style={{ padding: '14px 28px', fontSize: '15px' }}>
+                Explore Orynez Learn →
               </Link>
             </div>
           </div>
@@ -800,7 +800,8 @@ export default function Home() {
         </svg>
 
         <div className="container">
-          {/* Orynez approach */}
+          {/* Stats counters hidden until verified figures (Projects, Solutions, Technologies, Years) are confirmed */}
+          {/*
           <div className="stats-watermark-row reveal-up">
             <StatCounterItem
               target={25}
@@ -830,6 +831,7 @@ export default function Home() {
               isVisible={statsVisible}
             />
           </div>
+          */}
 
           <div className="values-row">
             {[
