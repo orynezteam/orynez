@@ -1,84 +1,59 @@
 import type { Metadata } from 'next';
-import { Urbanist, Source_Sans_3 } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import ScrollObserver from '../components/ScrollObserver';
-import { site } from '../config/site';
 
-/**
- * Fonts are centralised here and exposed as CSS variables consumed by the
- * design tokens in globals.css (--font-display / --font-body).
- * Urbanist = display/headings, Source Sans 3 = body.
- */
-const urbanist = Urbanist({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-urbanist',
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const sourceSans = Source_Sans_3({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-source-sans',
+  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  // OWNER TO CONFIRM: production origin (NEXT_PUBLIC_SITE_URL overrides).
-  metadataBase: new URL(site.url),
   title: {
-    default: 'Orynez — Business Applications, Websites & Technology Education',
+    default: 'Orynez | Built to last. Engineered to scale.',
     template: '%s | Orynez',
   },
-  description: site.description,
-  keywords: [
-    'Orynez',
-    'NahiQ',
-    'Trivon',
-    'Orynez Learn',
-    'web application development Chennai',
-    'ERP development',
-    'SaaS products India',
-    'website development',
-    'digital marketing',
-    'full stack training',
-  ],
-  authors: [{ name: 'Orynez' }],
-  alternates: { canonical: '/' },
-  icons: { icon: site.logoIcon },
-  openGraph: {
-    type: 'website',
-    siteName: site.name,
-    title: 'Orynez — Built to last. Engineered to scale.',
-    description: site.description,
-    url: '/',
-    locale: 'en_IN',
-    images: [{ url: site.logoIcon, alt: 'Orynez' }],
+  description:
+    'Orynez delivers custom software solutions and powerful SaaS products - engineered for businesses that demand excellence.',
+  icons: {
+    icon: '/logo-icon.png',
   },
-  twitter: {
-    card: 'summary',
-    title: 'Orynez — Built to last. Engineered to scale.',
-    description: site.description,
-    images: [site.logoIcon],
-  },
-  robots: { index: true, follow: true },
   other: {
     'business-profile-verification': 'zwlOMGzmju--PDTopM9g0U-ncOjijRIJl4ORdnHD7bs',
   },
 };
 
+import GlobalBackground from '../components/GlobalBackground';
+import ScrollObserver from '../components/ScrollObserver';
+import PageLoader from '../components/PageLoader';
+import RouteTitleUpdater from '../components/RouteTitleUpdater';
+
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${urbanist.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <PageLoader />
+        <RouteTitleUpdater />
+        <GlobalBackground />
+        <ScrollObserver />
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <ScrollObserver />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.fog.min.js"></script>
       </body>
     </html>
   );
